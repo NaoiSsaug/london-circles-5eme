@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Circles in London — Maths & English (5ème)</title>
+  <style>
+    :root {
+      --uk-navy: #012169;
+      --uk-red: #C8102E;
+      --gold: #D97706;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--uk-navy) 0%, #0F2F7A 70%, var(--uk-red) 100%);
+      color: white;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      border-bottom: 4px solid var(--uk-red);
+    }
+    header h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
+    header p { margin: 0.4rem 0 0; opacity: 0.92; font-size: 1rem; }
+
+    .container {
+      max-width: 960px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--uk-navy);
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Video placeholder */
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0B132B;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #CBD5E1;
+      text-align: center;
+      padding: 1rem;
+    }
+    .video-box video, .video-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--uk-navy); color: var(--uk-navy); }
+    button.active {
+      background: var(--uk-navy);
+      color: white;
+      border-color: var(--uk-navy);
+    }
+    button.print-btn {
+      background: var(--uk-red);
+      color: white;
+      border-color: var(--uk-red);
+    }
+    button.print-btn:hover { background: #A40D25; color: white; }
+
+    /* Interactive Script */
+    .script-section { margin-bottom: 1.2rem; }
+    .script-section h3 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--uk-red);
+      margin: 0 0 0.4rem;
+    }
+    .script-text { font-size: 1.08rem; margin: 0; }
+
+    /* Vocab tokens */
+    .vocab {
+      position: relative;
+      display: inline-block;
+      background: #EFF6FF;
+      color: var(--uk-navy);
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 5px;
+      border-bottom: 2px solid #93C5FD;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .vocab:hover { background: #DBEAFE; }
+
+    /* Tooltip in Expert mode */
+    body.mode-expert .vocab::after {
+      content: attr(data-fr);
+      position: absolute;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%) scale(0.95);
+      background: #0F172A;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s, transform 0.15s;
+      z-index: 20;
+    }
+    body.mode-expert .vocab:hover::after,
+    body.mode-expert .vocab.show-tip::after {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Inline bilingual Ruby styling */
+    ruby { ruby-position: over; }
+    rt {
+      font-size: 0.72em;
+      color: var(--uk-red);
+      font-weight: 600;
+      padding: 0 2px;
+    }
+
+    /* Fill-in-the-blanks mode */
+    .blank-line {
+      display: inline-block;
+      min-width: 95px;
+      border-bottom: 2px dotted #334155;
+      text-align: center;
+      color: transparent;
+      user-select: none;
+      margin: 0 2px;
+    }
+
+    /* Glossary Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #F1F5F9;
+      color: var(--uk-navy);
+      font-weight: 700;
+    }
+    .speak-btn {
+      padding: 0.25rem 0.55rem;
+      font-size: 0.85rem;
+      border-radius: 6px;
+    }
+
+    /* Quick Quiz */
+    .quiz-item {
+      padding: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.8rem;
+    }
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .quiz-feedback {
+      margin-top: 0.45rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Print Header (hidden on screen, visible on PDF) */
+    .print-only-header { display: none; }
+
+    /* =========================================
+       PRINT / PDF A4 STYLESHEET
+       ========================================= */
+    @media print {
+      @page { size: A4; margin: 1.4cm; }
+      body { background: white; color: black; font-size: 10.5pt; line-height: 1.5; }
+      header, .no-print, .video-card, .toolbar, .quiz-card, .speak-col { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card { border: none; box-shadow: none; padding: 0; margin-bottom: 1rem; }
+      .print-only-header {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 2px solid #012169;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+      }
+      .vocab {
+        background: none !important;
+        color: black !important;
+        border-bottom: 1px solid #64748B;
+        padding: 0 2px;
+      }
+      rt { color: #334155 !important; font-size: 7.5pt; }
+      .blank-line { border-bottom: 1.5px solid black; min-width: 85px; }
+      table { font-size: 9pt; page-break-inside: avoid; }
+      th, td { padding: 4px 6px; border: 1px solid #CBD5E1; }
+    }
+  </style>
+</head>
+<body class="mode-expert">
+
+  <header>
+    <h1>Circles in London</h1>
+    <p>English Day • Mathematics Lesson (5ème) — Vocabulary, The London Eye &amp; Big Ben</p>
+  </header>
+
+  <main class="container">
+
+    <!-- En-tête fiche élève (visible uniquement à l'impression PDF) -->
+    <div class="print-only-header">
+      <div>
+        <strong>ENGLISH DAY — MATHEMATICS (5ème)</strong><br />
+        Topic: Circles, The London Eye &amp; Big Ben
+      </div>
+      <div style="text-align:right;">
+        Name: _______________________<br />
+        Class: 5ème ___ &nbsp;&nbsp; Date: ____/____/2027
+      </div>
+    </div>
+
+    <!-- 1. VIDÉO MANIM -->
+    <section class="card video-card">
+      <h2>1. Animated Lesson Video (Manim)</h2>
+      <div class="video-box">
+        <!-- Remplacer ce bloc par <video controls src="LondonCirclesLesson.mp4"></video> ou un <iframe> YouTube -->
+        <p style="font-size:1.1rem; margin:0 0 0.4rem;"><strong>Emplacement vidéo Manim (MP4 ou YouTube)</strong></p>
+        <p style="font-size:0.9rem; margin:0; max-width:520px;">
+          Une fois générée dans Google Colab (<code>LondonCirclesLesson.mp4</code>), dépose la vidéo dans le dépôt GitHub ou intègre le lien YouTube non répertorié ici.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. SCRIPT INTERACTIF & IMPRIMABLE -->
+    <section class="card">
+      <div class="toolbar no-print">
+        <div class="btn-group" role="group" aria-label="Mode d'affichage du script">
+          <button id="btn-expert" class="active" onclick="setMode('expert')">Mode Expert (clic/survol)</button>
+          <button id="btn-bilingual" onclick="setMode('bilingual')">Mode Aide bilingue</button>
+          <button id="btn-blanks" onclick="setMode('blanks')">Mode Fiche à trous</button>
+        </div>
+        <button class="print-btn" onclick="window.print()">Imprimer / PDF élève</button>
+      </div>
+
+      <h2>2. Lesson Script <span class="no-print" style="font-size:0.85rem; font-weight:400; color:var(--muted);">(clic sur un mot bleu = prononciation UK)</span></h2>
+
+      <div id="script-container">
+        <div class="script-section">
+          <h3>Part 1 — Anatomy of a Circle</h3>
+          <p class="script-text">
+            Welcome to London! Today, let's explore <span class="vocab" data-fr="cercles">circles</span> in mathematics.
+            Every <span class="vocab" data-fr="cercle">circle</span> has a <span class="vocab" data-fr="centre">centre</span>, called O.
+            To draw a circle, we use <span class="vocab" data-fr="un compas">a pair of compasses</span>.
+            Be careful! The circle is the outline, while the <span class="vocab" data-fr="disque">disc</span> is the surface inside.
+            The <span class="vocab" data-fr="rayon">radius</span> (r) is the distance from the centre to the circle.
+            The <span class="vocab" data-fr="diamètre">diameter</span> (d) passes through the centre and equals two times the radius (d = 2r).
+            A <span class="vocab" data-fr="corde">chord</span> joins two points on the circle, and an <span class="vocab" data-fr="arc">arc</span> is a part of the circle.
+          </p>
+        </div>
+
+        <div class="script-section">
+          <h3>Part 2 — The London Eye (Circumference)</h3>
+          <p class="script-text">
+            Now, look at the London Eye! This giant observation wheel has a <span class="vocab" data-fr="diamètre">diameter</span> of 120 <span class="vocab" data-fr="mètres">metres</span> (so its radius is 60 metres).
+            To find the distance of one full rotation, we calculate the <span class="vocab" data-fr="périmètre du cercle">circumference</span>.
+            The formula is: <strong>C = &pi; &times; d</strong>.
+            In English, we use a <span class="vocab" data-fr="point décimal (virgule)">decimal point</span>: pi is approximately <strong>3.14</strong>.
+            So, 3.14 &times; 120 &approx; <strong>377 metres</strong>!
+            There are 32 capsules around the wheel, which means about 11.8 metres between two capsules.
+          </p>
+        </div>
+
+        <div class="script-section">
+          <h3>Part 3 — Big Ben (Area &amp; Angles)</h3>
+          <p class="script-text">
+            Finally, let's check Big Ben! Each clock face has a diameter of 7 metres, so its <span class="vocab" data-fr="rayon">radius</span> is <strong>3.5 metres</strong>.
+            A full circle measures <strong>360 <span class="vocab" data-fr="degrés">degrees</span></strong>.
+            Divided by 12 hours, each hour makes an angle of 30 degrees.
+            At 3 o'clock, the hands form a 90-degree <span class="vocab" data-fr="angle droit">right angle</span>.
+            At 6 o'clock, they form a 180-degree <span class="vocab" data-fr="angle plat">straight angle</span> — a diameter!
+            To calculate the <span class="vocab" data-fr="aire / surface">area</span> of the clock face, we use <strong>A = &pi; &times; r&sup2;</strong> (pi times radius <span class="vocab" data-fr="au carré">squared</span>):
+            3.14 &times; 3.5&sup2; &approx; <strong>38.5 square metres</strong> — as big as an apartment!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LEXIQUE AUDIO & IMPRIMABLE -->
+    <section class="card">
+      <h2>3. Maths Glossary (British English &harr; Français)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>English (UK)</th>
+            <th>Français</th>
+            <th>Symbol / Watch out!</th>
+            <th class="speak-col">Audio</th>
+          </tr>
+        </thead>
+        <tbody id="glossary-body"></tbody>
+      </table>
+    </section>
+
+    <!-- 4. MINI QUIZ INTERACTIF (masqué à l'impression) -->
+    <section class="card quiz-card no-print">
+      <h2>4. Quick Challenge (Check your Maths in English!)</h2>
+
+      <div class="quiz-item">
+        <strong>Q1.</strong> On the London Eye, the diameter is 120 m. What is the <em>radius</em>?
+        <div class="quiz-options">
+          <button onclick="checkQuiz(this, false, 'q1')">240 m</button>
+          <button onclick="checkQuiz(this, true, 'q1')">60 m</button>
+          <button onclick="checkQuiz(this, false, 'q1')">377 m</button>
+        </div>
+        <div id="q1" class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-item">
+        <strong>Q2.</strong> Which English tool do you use to draw a circle?
+        <div class="quiz-options">
+          <button onclick="checkQuiz(this, false, 'q2')">A compass (boussole)</button>
+          <button onclick="checkQuiz(this, true, 'q2')">A pair of compasses</button>
+          <button onclick="checkQuiz(this, false, 'q2')">A ruler</button>
+        </div>
+        <div id="q2" class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-item">
+        <strong>Q3.</strong> On Big Ben's clock face, what angle do the hands form at 2 o'clock?
+        <div class="quiz-options">
+          <button onclick="checkQuiz(this, false, 'q3')">30&deg;</button>
+          <button onclick="checkQuiz(this, true, 'q3')">60&deg;</button>
+          <button onclick="checkQuiz(this, false, 'q3')">90&deg;</button>
+        </div>
+        <div id="q3" class="quiz-feedback"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Liste lexicale officielle de la séance
+    const GLOSSARY = [
+      { en: "Circle", fr: "Cercle (le contour)", note: "Contour uniquement" },
+      { en: "Disc", fr: "Disque (la surface)", note: "Orthographe UK (disk aux US)" },
+      { en: "Centre", fr: "Centre", note: "Orthographe UK (center aux US)" },
+      { en: "Radius", fr: "Rayon", note: "r (pluriel : radii)" },
+      { en: "Diameter", fr: "Diamètre", note: "d = 2r" },
+      { en: "Chord", fr: "Corde", note: "Se prononce /kɔːd/" },
+      { en: "Arc", fr: "Arc de cercle", note: "Portion du contour" },
+      { en: "A pair of compasses", fr: "Un compas (géométrie)", note: "Ne pas dire 'compass' (boussole)" },
+      { en: "Circumference", fr: "Périmètre du cercle", note: "C = π × d" },
+      { en: "Area", fr: "Aire", note: "A = π × r²" },
+      { en: "Squared", fr: "Au carré", note: "r² = radius squared" },
+      { en: "Decimal point", fr: "Virgule décimale", note: "3.14 au lieu de 3,14" },
+      { en: "Right angle", fr: "Angle droit", note: "90° (3 o'clock)" },
+      { en: "Straight angle", fr: "Angle plat", note: "180° (6 o'clock)" }
+    ];
+
+    // Synthèse vocale anglaise UK (sans fichier audio)
+    function speakUK(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-GB";
+      utter.rate = 0.9;
+      const voices = window.speechSynthesis.getVoices();
+      const ukVoice = voices.find(v => v.lang.startsWith("en-GB"));
+      if (ukVoice) utter.voice = ukVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Sauvegarde du texte anglais original de chaque mot clé
+    const vocabNodes = document.querySelectorAll(".vocab");
+    vocabNodes.forEach(node => {
+      node.dataset.en = node.textContent.trim();
+      node.addEventListener("click", () => {
+        if (!document.body.classList.contains("mode-blanks")) {
+          speakUK(node.dataset.en);
+          node.classList.toggle("show-tip");
+        }
+      });
+    });
+
+    // Changement de mode (Expert / Aide bilingue / Fiche à trous)
+    function setMode(mode) {
+      document.body.className = "mode-" + mode;
+      document.querySelectorAll(".btn-group button").forEach(b => b.classList.remove("active"));
+      document.getElementById("btn-" + mode).classList.add("active");
+
+      vocabNodes.forEach(node => {
+        const en = node.dataset.en;
+        const fr = node.dataset.fr;
+        node.classList.remove("show-tip");
+
+        if (mode === "expert") {
+          node.textContent = en;
+        } else if (mode === "bilingual") {
+          node.innerHTML = `<ruby>${en}<rt>${fr}</rt></ruby>`;
+        } else if (mode === "blanks") {
+          node.innerHTML = `<span class="blank-line" aria-label="mot manquant">_____</span>`;
+        }
+      });
+    }
+
+    // Remplissage automatique du tableau lexical
+    const tbody = document.getElementById("glossary-body");
+    GLOSSARY.forEach(item => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${item.en}</strong></td>
+        <td>${item.fr}</td>
+        <td>${item.note}</td>
+        <td class="speak-col">
+          <button class="speak-btn" onclick="speakUK('${item.en.replace(/'/g, "\\'")}')">&#128266; Listen</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    // Correction du mini-quiz
+    function checkQuiz(btn, isCorrect, targetId) {
+      const fb = document.getElementById(targetId);
+      if (isCorrect) {
+        fb.style.color = "#15803D";
+        fb.textContent = "Well done! Correct answer.";
+      } else {
+        fb.style.color = "#C8102E";
+        fb.textContent = "Not quite — check the formula or the glossary and try again!";
+      }
+    }
+  </script>
+</body>
+</html>
