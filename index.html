@@ -22,7 +22,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.85;
     }
 
     /* Header */
@@ -86,7 +86,7 @@
       gap: 0.6rem;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1rem;
       padding-bottom: 1rem;
       border-bottom: 1px solid var(--border);
     }
@@ -118,6 +118,30 @@
       border-color: var(--uk-red);
     }
     button.print-btn:hover { background: #A40D25; color: white; }
+
+    /* Interactive blanks control bar */
+    .blanks-bar {
+      display: none;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+    body.mode-blanks .blanks-bar { display: flex; }
+    .blanks-bar button {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.85rem;
+    }
+    .blanks-score {
+      margin-left: auto;
+      font-weight: 700;
+      color: var(--uk-navy);
+      font-size: 0.92rem;
+    }
 
     /* Interactive Script */
     .script-section { margin-bottom: 1.2rem; }
@@ -179,15 +203,46 @@
       padding: 0 2px;
     }
 
-    /* Fill-in-the-blanks mode */
-    .blank-line {
-      display: inline-block;
-      min-width: 95px;
-      border-bottom: 2px dotted #334155;
-      text-align: center;
-      color: transparent;
-      user-select: none;
+    /* Interactive Fill-in-the-blanks mode */
+    body.mode-blanks .vocab {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: default;
+    }
+    .blank-input {
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--uk-navy);
+      background: #EFF6FF;
+      border: 1.5px solid #93C5FD;
+      border-radius: 6px;
+      padding: 2px 7px;
       margin: 0 2px;
+      outline: none;
+      text-align: center;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .blank-input::placeholder {
+      color: #64748B;
+      font-weight: 400;
+      font-size: 0.82rem;
+    }
+    .blank-input:focus {
+      border-color: var(--uk-navy);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(1, 33, 105, 0.12);
+    }
+    .blank-input.correct {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #166534;
+    }
+    .blank-input.wrong {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #991B1B;
     }
 
     /* Glossary Table */
@@ -239,8 +294,8 @@
        ========================================= */
     @media print {
       @page { size: A4; margin: 1.4cm; }
-      body { background: white; color: black; font-size: 10.5pt; line-height: 1.5; }
-      header, .no-print, .video-card, .toolbar, .quiz-card, .speak-col { display: none !important; }
+      body { background: white; color: black; font-size: 10.5pt; line-height: 1.6; }
+      header, .no-print, .video-card, .toolbar, .blanks-bar, .quiz-card, .speak-col { display: none !important; }
       .container { max-width: 100%; margin: 0; padding: 0; }
       .card { border: none; box-shadow: none; padding: 0; margin-bottom: 1rem; }
       .print-only-header {
@@ -256,8 +311,18 @@
         border-bottom: 1px solid #64748B;
         padding: 0 2px;
       }
+      body.mode-blanks .vocab { border-bottom: none; }
+      .blank-input {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1.5px solid black !important;
+        border-radius: 0 !important;
+        color: transparent !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+      .blank-input::placeholder { color: transparent !important; }
       rt { color: #334155 !important; font-size: 7.5pt; }
-      .blank-line { border-bottom: 1.5px solid black; min-width: 85px; }
       table { font-size: 9pt; page-break-inside: avoid; }
       th, td { padding: 4px 6px; border: 1px solid #CBD5E1; }
     }
@@ -307,7 +372,16 @@
         <button class="print-btn" onclick="window.print()">Imprimer / PDF élève</button>
       </div>
 
-      <h2>2. Lesson Script <span class="no-print" style="font-size:0.85rem; font-weight:400; color:var(--muted);">(clic sur un mot bleu = prononciation UK)</span></h2>
+      <!-- Barre d'actions spécifique au Mode Fiche à trous -->
+      <div class="blanks-bar no-print" id="blanks-bar">
+        <button onclick="checkBlanks()">Vérifier</button>
+        <button id="btn-hints" onclick="toggleHints()">Afficher les indices FR</button>
+        <button onclick="revealBlanks()">Tout révéler</button>
+        <button onclick="resetBlanks()">Recommencer</button>
+        <span class="blanks-score" id="blanks-score">Clique dans une case et tape le mot en anglais</span>
+      </div>
+
+      <h2>2. Lesson Script <span class="no-print" id="script-hint" style="font-size:0.85rem; font-weight:400; color:var(--muted);">(clic sur un mot bleu = prononciation UK)</span></h2>
 
       <div id="script-container">
         <div class="script-section">
@@ -421,6 +495,8 @@
       { en: "Straight angle", fr: "Angle plat", note: "180° (6 o'clock)" }
     ];
 
+    let hintsVisible = false;
+
     function speakUK(text) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
@@ -449,6 +525,19 @@
       document.querySelectorAll(".btn-group button").forEach(b => b.classList.remove("active"));
       document.getElementById("btn-" + mode).classList.add("active");
 
+      hintsVisible = false;
+      const btnHints = document.getElementById("btn-hints");
+      if (btnHints) btnHints.textContent = "Afficher les indices FR";
+      const scoreEl = document.getElementById("blanks-score");
+      if (scoreEl) scoreEl.textContent = "Clique dans une case et tape le mot en anglais";
+
+      const hintEl = document.getElementById("script-hint");
+      if (hintEl) {
+        hintEl.textContent = mode === "blanks"
+          ? "(tape les mots manquants dans les cases bleues)"
+          : "(clic sur un mot bleu = prononciation UK)";
+      }
+
       vocabNodes.forEach(node => {
         const en = node.dataset.en;
         const fr = node.dataset.fr;
@@ -459,9 +548,75 @@
         } else if (mode === "bilingual") {
           node.innerHTML = `<ruby>${en}<rt>${fr}</rt></ruby>`;
         } else if (mode === "blanks") {
-          node.innerHTML = `<span class="blank-line" aria-label="mot manquant">_____</span>`;
+          node.innerHTML = "";
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "blank-input";
+          input.dataset.en = en;
+          input.dataset.fr = fr;
+          input.autocomplete = "off";
+          input.spellcheck = false;
+          input.setAttribute("aria-label", "Mot manquant (" + fr + ")");
+          input.style.width = Math.max(en.length + 3, 9) + "ch";
+
+          input.addEventListener("input", () => {
+            const val = input.value.trim().toLowerCase();
+            if (val === en.toLowerCase()) {
+              input.classList.remove("wrong");
+              input.classList.add("correct");
+            } else {
+              input.classList.remove("correct", "wrong");
+            }
+          });
+
+          node.appendChild(input);
         }
       });
+    }
+
+    function checkBlanks() {
+      const inputs = document.querySelectorAll(".blank-input");
+      let score = 0;
+      inputs.forEach(input => {
+        const val = input.value.trim().toLowerCase();
+        if (val === input.dataset.en.toLowerCase()) {
+          input.classList.remove("wrong");
+          input.classList.add("correct");
+          score++;
+        } else {
+          input.classList.remove("correct");
+          input.classList.add("wrong");
+        }
+      });
+      document.getElementById("blanks-score").textContent = `Score : ${score} / ${inputs.length}`;
+    }
+
+    function toggleHints() {
+      hintsVisible = !hintsVisible;
+      document.getElementById("btn-hints").textContent = hintsVisible
+        ? "Masquer les indices FR"
+        : "Afficher les indices FR";
+      document.querySelectorAll(".blank-input").forEach(input => {
+        input.placeholder = hintsVisible ? input.dataset.fr : "";
+      });
+    }
+
+    function revealBlanks() {
+      const inputs = document.querySelectorAll(".blank-input");
+      inputs.forEach(input => {
+        input.value = input.dataset.en;
+        input.classList.remove("wrong");
+        input.classList.add("correct");
+      });
+      document.getElementById("blanks-score").textContent = `Correction affichée (${inputs.length} / ${inputs.length})`;
+    }
+
+    function resetBlanks() {
+      document.querySelectorAll(".blank-input").forEach(input => {
+        input.value = "";
+        input.classList.remove("correct", "wrong");
+      });
+      document.getElementById("blanks-score").textContent = "Clique dans une case et tape le mot en anglais";
     }
 
     const tbody = document.getElementById("glossary-body");
