@@ -58,9 +58,10 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
-    /* Video placeholder */
+    /* Video player */
     .video-box {
       position: relative;
       width: 100%;
@@ -68,18 +69,14 @@
       background: #0B132B;
       border-radius: 10px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #CBD5E1;
-      text-align: center;
-      padding: 1rem;
+      padding: 0;
     }
-    .video-box video, .video-box iframe {
+    .video-box video {
       width: 100%;
       height: 100%;
-      border: 0;
+      display: block;
+      object-fit: contain;
+      background: #0B132B;
     }
 
     /* Toolbar */
@@ -290,12 +287,12 @@
     <!-- 1. VIDÉO MANIM -->
     <section class="card video-card">
       <h2>1. Animated Lesson Video (Manim)</h2>
-      <video controls src="LondonCirclesLesson.mp4"></video>
-        <!-- Remplacer ce bloc par <video controls src="LondonCirclesLesson.mp4"></video> ou un <iframe> YouTube -->
-        <p style="font-size:1.1rem; margin:0 0 0.4rem;"><strong>Emplacement vidéo Manim (MP4 ou YouTube)</strong></p>
-        <p style="font-size:0.9rem; margin:0; max-width:520px;">
-          Une fois générée dans Google Colab (<code>LondonCirclesLesson.mp4</code>), dépose la vidéo dans le dépôt GitHub ou intègre le lien YouTube non répertorié ici.
-        </p>
+      <div class="video-box">
+        <video controls playsinline preload="metadata">
+          <source src="./LondonCircles_with_audio.mp4" type="video/mp4" />
+          Votre navigateur ne supporte pas la lecture vidéo.
+          <a href="./LondonCircles_with_audio.mp4">Télécharger la vidéo</a>.
+        </video>
       </div>
     </section>
 
@@ -407,7 +404,6 @@
   </main>
 
   <script>
-    // Liste lexicale officielle de la séance
     const GLOSSARY = [
       { en: "Circle", fr: "Cercle (le contour)", note: "Contour uniquement" },
       { en: "Disc", fr: "Disque (la surface)", note: "Orthographe UK (disk aux US)" },
@@ -425,7 +421,6 @@
       { en: "Straight angle", fr: "Angle plat", note: "180° (6 o'clock)" }
     ];
 
-    // Synthèse vocale anglaise UK (sans fichier audio)
     function speakUK(text) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
@@ -438,7 +433,6 @@
       window.speechSynthesis.speak(utter);
     }
 
-    // Sauvegarde du texte anglais original de chaque mot clé
     const vocabNodes = document.querySelectorAll(".vocab");
     vocabNodes.forEach(node => {
       node.dataset.en = node.textContent.trim();
@@ -450,7 +444,6 @@
       });
     });
 
-    // Changement de mode (Expert / Aide bilingue / Fiche à trous)
     function setMode(mode) {
       document.body.className = "mode-" + mode;
       document.querySelectorAll(".btn-group button").forEach(b => b.classList.remove("active"));
@@ -471,7 +464,6 @@
       });
     }
 
-    // Remplissage automatique du tableau lexical
     const tbody = document.getElementById("glossary-body");
     GLOSSARY.forEach(item => {
       const tr = document.createElement("tr");
@@ -486,7 +478,6 @@
       tbody.appendChild(tr);
     });
 
-    // Correction du mini-quiz
     function checkQuiz(btn, isCorrect, targetId) {
       const fb = document.getElementById(targetId);
       if (isCorrect) {
