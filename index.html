@@ -22,24 +22,58 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.85;
+      line-height: 1.75;
     }
 
     header {
       background: linear-gradient(135deg, var(--uk-navy) 0%, #0F2F7A 70%, var(--uk-red) 100%);
       color: white;
-      padding: 2rem 1.25rem;
+      padding: 2rem 1.25rem 1.8rem;
       text-align: center;
       border-bottom: 4px solid var(--uk-red);
     }
-    header h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
+    header h1 { margin: 0; font-size: 2.1rem; letter-spacing: -0.02em; }
     header p { margin: 0.4rem 0 0; opacity: 0.92; font-size: 1rem; }
 
     .container {
-      max-width: 960px;
+      max-width: 1020px;
       margin: 1.5rem auto 3rem;
       padding: 0 1rem;
     }
+
+    .pdf-banner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .pdf-banner-text strong { color: var(--uk-navy); font-size: 1rem; }
+    .pdf-banner-text div { font-size: 0.88rem; color: var(--muted); }
+    .pdf-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .pdf-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      padding: 0.55rem 1rem;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .pdf-link:hover { transform: translateY(-1px); opacity: 0.92; }
+    .pdf-student { background: var(--uk-navy); color: white; }
+    .pdf-teacher { background: white; color: var(--uk-navy); border: 1.5px solid var(--uk-navy); }
 
     .card {
       background: var(--card);
@@ -77,26 +111,11 @@
       background: #0B132B;
     }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
     button {
       border: 1px solid var(--border);
       background: white;
       color: var(--text);
-      padding: 0.55rem 0.95rem;
+      padding: 0.52rem 0.92rem;
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.9rem;
@@ -115,6 +134,168 @@
       border-color: var(--uk-red);
     }
     button.print-btn:hover { background: #A40D25; color: white; }
+    button.accent-btn {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+    button.accent-btn:hover { background: #FDE68A; color: #78350F; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    @media (max-width: 780px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .svg-stage {
+      background: #0B132B;
+      border-radius: 12px;
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-stage svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .geo-hit { cursor: pointer; transition: opacity 0.15s, stroke-width 0.15s; }
+    .geo-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .geo-pill.active-pill {
+      background: var(--uk-navy);
+      color: white;
+      border-color: var(--uk-navy);
+    }
+    .info-panel {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--uk-navy);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .info-panel h3 {
+      margin: 0 0 0.25rem;
+      color: var(--uk-navy);
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .info-fr { color: var(--uk-red); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.35rem; }
+    .info-desc { margin: 0; font-size: 0.95rem; }
+    .challenge-box {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .challenge-box.open { display: block; }
+
+    .lab-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .lab-pane { display: none; }
+    .lab-pane.active-pane { display: block; }
+
+    .clock-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--uk-red);
+      cursor: pointer;
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+      margin: 0.9rem 0;
+    }
+    .metric-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+    }
+    .metric-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    .metric-val { font-size: 1.25rem; font-weight: 800; color: var(--uk-navy); }
+    .metric-sub { font-size: 0.82rem; color: var(--uk-red); font-weight: 600; }
+
+    .unroll-wrap {
+      margin-top: 1rem;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    .unroll-track {
+      position: relative;
+      height: 18px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.45rem 0 0.35rem;
+    }
+    .unroll-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--uk-navy), var(--uk-red));
+      transition: width 0.12s ease;
+    }
+    .unroll-ticks {
+      position: relative;
+      height: 22px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .unroll-tick {
+      position: absolute;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
 
     .blanks-bar {
       display: none;
@@ -125,19 +306,40 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 0.7rem 0.9rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 0.9rem;
     }
     body.mode-blanks .blanks-bar { display: flex; }
-    .blanks-bar button {
-      padding: 0.4rem 0.75rem;
-      font-size: 0.85rem;
-    }
+    .blanks-bar button { padding: 0.4rem 0.75rem; font-size: 0.85rem; }
     .blanks-score {
       margin-left: auto;
       font-weight: 700;
       color: var(--uk-navy);
       font-size: 0.92rem;
     }
+
+    .word-bank {
+      display: none;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.75rem;
+      margin-bottom: 1.1rem;
+      background: #FFFBEB;
+      border: 1px dashed #F59E0B;
+      border-radius: 10px;
+    }
+    body.mode-blanks .word-bank.open { display: flex; }
+    .wb-chip {
+      background: white;
+      border: 1px solid #F59E0B;
+      color: #92400E;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wb-chip:hover { background: #FEF3C7; }
+    .wb-chip.used { opacity: 0.4; text-decoration: line-through; }
 
     .script-section { margin-bottom: 1.2rem; }
     .script-section h3 {
@@ -147,7 +349,7 @@
       color: var(--uk-red);
       margin: 0 0 0.4rem;
     }
-    .script-text { font-size: 1.08rem; margin: 0; }
+    .script-text { font-size: 1.07rem; margin: 0; line-height: 1.9; }
 
     .vocab {
       position: relative;
@@ -223,7 +425,7 @@
     .blank-input:focus {
       border-color: var(--uk-navy);
       background: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(1, 33, 105, 0.12);
+      box-shadow: 0 0 0 3px rgba(1, 33, 105, 0.14);
     }
     .blank-input.correct,
     .blank-input.correct:focus {
@@ -262,16 +464,16 @@
     }
 
     .quiz-item {
-      padding: 0.85rem;
+      padding: 0.9rem;
       border: 1px solid var(--border);
       border-radius: 10px;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.85rem;
     }
     .quiz-options {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-top: 0.5rem;
+      margin-top: 0.55rem;
     }
     .quiz-options button.quiz-correct {
       background: #DCFCE7;
@@ -288,13 +490,27 @@
       font-weight: 600;
       font-size: 0.9rem;
     }
+    .quiz-total {
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      background: #EFF6FF;
+      color: var(--uk-navy);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
 
     .print-only-header { display: none; }
 
     @media print {
       @page { size: A4; margin: 1.4cm; }
       body { background: white; color: black; font-size: 10.5pt; line-height: 1.6; }
-      header, .no-print, .video-card, .toolbar, .blanks-bar, .quiz-card, .speak-col { display: none !important; }
+      header, .no-print, .pdf-banner, .video-card, .interactive-card, .toolbar, .blanks-bar, .word-bank, .quiz-card, .speak-col {
+        display: none !important;
+      }
       .container { max-width: 100%; margin: 0; padding: 0; }
       .card { border: none; box-shadow: none; padding: 0; margin-bottom: 1rem; }
       .print-only-header {
@@ -347,6 +563,21 @@
       </div>
     </div>
 
+    <div class="pdf-banner no-print">
+      <div class="pdf-banner-text">
+        <strong>Documents PDF de la séance</strong>
+        <div>Télécharge la fiche d'exercices élève ou consulte le script complet avec corrigé.</div>
+      </div>
+      <div class="pdf-links">
+        <a class="pdf-link pdf-student" href="./fiche_eleve_circles_in_london.pdf" target="_blank" download>
+          &#128196; Fiche Élève (PDF)
+        </a>
+        <a class="pdf-link pdf-teacher" href="./guide_prof_circles_in_london.pdf" target="_blank">
+          &#127891; Guide &amp; Script Prof (PDF)
+        </a>
+      </div>
+    </div>
+
     <section class="card video-card">
       <h2>1. Animated Lesson Video (Manim)</h2>
       <div class="video-box">
@@ -358,6 +589,186 @@
       </div>
     </section>
 
+    <section class="card interactive-card no-print">
+      <h2>
+        2. Interactive Circle Anatomy
+        <span style="font-size:0.85rem; font-weight:400; color:var(--muted);">(clique sur le schéma ou les boutons)</span>
+      </h2>
+
+      <div class="grid-2">
+        <div class="svg-stage">
+          <svg id="circle-svg" viewBox="0 0 320 280" aria-label="Interactive circle diagram">
+            <circle id="el-disc" class="geo-hit" cx="160" cy="140" r="100" fill="#1D4ED8" fill-opacity="0.22" onclick="handleGeoClick('disc')" />
+            <circle id="el-circle" class="geo-hit" cx="160" cy="140" r="100" fill="none" stroke="#60A5FA" stroke-width="5" onclick="handleGeoClick('circle')" />
+
+            <path id="el-arc" class="geo-hit" d="M 61.5 122.6 A 100 100 0 0 1 142.6 41.5" fill="none" stroke="#F97316" stroke-width="8" stroke-linecap="round" onclick="handleGeoClick('arc')" />
+            <line id="el-diameter" class="geo-hit" x1="60" y1="140" x2="260" y2="140" stroke="#EF4444" stroke-width="5" stroke-linecap="round" onclick="handleGeoClick('diameter')" />
+            <line id="el-radius" class="geo-hit" x1="160" y1="140" x2="230.7" y2="69.3" stroke="#FACC15" stroke-width="5" stroke-linecap="round" onclick="handleGeoClick('radius')" />
+            <line id="el-chord" class="geo-hit" x1="89.3" y1="210.7" x2="230.7" y2="210.7" stroke="#22C55E" stroke-width="5" stroke-linecap="round" onclick="handleGeoClick('chord')" />
+
+            <circle id="el-centre" class="geo-hit" cx="160" cy="140" r="9" fill="#FFFFFF" stroke="#0B132B" stroke-width="2" onclick="handleGeoClick('centre')" />
+            <text x="145" y="162" fill="#FFFFFF" font-size="16" font-weight="700" pointer-events="none">O</text>
+            <text x="200" y="96" fill="#FACC15" font-size="15" font-weight="700" pointer-events="none">r</text>
+            <text x="210" y="132" fill="#FCA5A5" font-size="14" font-weight="700" pointer-events="none">d = 2r</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="geo-pills" id="geo-pills">
+            <button class="geo-pill active-pill" data-key="centre" onclick="selectGeo('centre')">Centre</button>
+            <button class="geo-pill" data-key="circle" onclick="selectGeo('circle')">Circle</button>
+            <button class="geo-pill" data-key="disc" onclick="selectGeo('disc')">Disc</button>
+            <button class="geo-pill" data-key="radius" onclick="selectGeo('radius')">Radius</button>
+            <button class="geo-pill" data-key="diameter" onclick="selectGeo('diameter')">Diameter</button>
+            <button class="geo-pill" data-key="chord" onclick="selectGeo('chord')">Chord</button>
+            <button class="geo-pill" data-key="arc" onclick="selectGeo('arc')">Arc</button>
+          </div>
+
+          <div class="info-panel" id="geo-info">
+            <h3>
+              <span id="geo-title">Centre (O)</span>
+              <button class="speak-btn" onclick="speakUK(GEO_DATA[currentGeo].speak)">&#128266; Listen</button>
+            </h3>
+            <div class="info-fr" id="geo-fr">Centre — orthographe UK (center aux US)</div>
+            <p class="info-desc" id="geo-desc">Every point on the circle is at the same distance from the centre O. It is also the centre of symmetry.</p>
+          </div>
+
+          <div style="margin-top:0.85rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="accent-btn" id="geo-game-btn" onclick="toggleGeoGame()">&#127919; Défi schéma : clique sur le bon mot</button>
+          </div>
+
+          <div class="challenge-box" id="geo-challenge-box">
+            <div id="geo-challenge-prompt" style="font-weight:700; color:var(--uk-navy);"></div>
+            <div id="geo-challenge-feedback" style="margin-top:0.3rem; font-weight:600;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card interactive-card no-print">
+      <h2>3. Interactive London Maths Lab</h2>
+
+      <div class="lab-tabs">
+        <button id="tab-bigben" class="active" onclick="switchLab('bigben')">&#128340; Big Ben — Angles &amp; Area</button>
+        <button id="tab-eye" onclick="switchLab('eye')">&#127905; London Eye — Circumference &amp; &pi;</button>
+      </div>
+
+      <div id="pane-bigben" class="lab-pane active-pane">
+        <div class="grid-2">
+          <div class="svg-stage">
+            <svg id="bigben-svg" viewBox="0 0 300 300" aria-label="Big Ben interactive clock">
+              <circle cx="150" cy="150" r="130" fill="#B45309" stroke="#F59E0B" stroke-width="6" />
+              <circle cx="150" cy="150" r="118" fill="#FEF9E7" stroke="#92400E" stroke-width="3" />
+              <path id="bb-sector" d="" fill="#C8102E" fill-opacity="0.28" />
+              <circle id="bb-full-sector" cx="150" cy="150" r="95" fill="#C8102E" fill-opacity="0.22" style="display:none;" />
+              <path id="bb-right-mark" d="" fill="none" stroke="#C8102E" stroke-width="3" style="display:none;" />
+              <g id="bb-marks"></g>
+              <line x1="150" y1="150" x2="150" y2="50" stroke="#0F172A" stroke-width="5" stroke-linecap="round" />
+              <line id="bb-hour-hand" x1="150" y1="150" x2="220" y2="150" stroke="#012169" stroke-width="8" stroke-linecap="round" />
+              <circle cx="150" cy="150" r="8" fill="#D97706" stroke="#0F172A" stroke-width="2" />
+            </svg>
+          </div>
+
+          <div>
+            <div class="clock-controls">
+              <button onclick="stepClock(-1)">&minus; 1h</button>
+              <button onclick="stepClock(1)">+ 1h</button>
+              <button class="accent-btn" onclick="randomClock()">&#127922; Heure aléatoire</button>
+              <button class="speak-btn" onclick="speakClock()">&#128266; Listen in English</button>
+            </div>
+
+            <label for="clock-slider" style="font-weight:700; font-size:0.92rem; color:var(--uk-navy);">
+              Time on Big Ben: <span id="bb-time-label">3 o'clock</span> (ou clique sur un chiffre du cadran)
+            </label>
+            <input id="clock-slider" type="range" min="1" max="12" value="3" oninput="updateBigBen(Number(this.value))" />
+
+            <div class="metric-grid">
+              <div class="metric-box">
+                <div class="metric-label">Smaller Angle</div>
+                <div class="metric-val" id="bb-angle-val">90&deg;</div>
+                <div class="metric-sub" id="bb-calc-txt">3 &times; 30&deg; = 90&deg;</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">English Name</div>
+                <div class="metric-val" id="bb-type-en" style="font-size:1.1rem;">Right angle</div>
+                <div class="metric-sub" id="bb-type-fr">Angle droit</div>
+              </div>
+            </div>
+
+            <div class="info-panel">
+              <p class="info-desc" id="bb-sentence" style="font-weight:600; color:var(--uk-navy);"></p>
+              <p class="info-desc" style="margin-top:0.35rem; font-size:0.86rem; color:var(--muted);">
+                Clock face diameter: <strong>7 m</strong> &rarr; radius <strong>r = 3.5 m</strong> &rarr; Area <strong>A = &pi; &times; 3.5&sup2; &approx; 38.5 m&sup2;</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pane-eye" class="lab-pane">
+        <div class="grid-2">
+          <div class="svg-stage">
+            <svg id="eye-svg" viewBox="0 0 320 290" aria-label="London Eye interactive wheel">
+              <line x1="30" y1="274" x2="290" y2="274" stroke="#64748B" stroke-width="4" stroke-linecap="round" />
+              <line x1="160" y1="138" x2="112" y2="274" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round" />
+              <line x1="160" y1="138" x2="208" y2="274" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round" />
+              <g id="eye-spokes"></g>
+              <circle cx="160" cy="138" r="88" fill="none" stroke="#1E3A8A" stroke-width="2" />
+              <circle cx="160" cy="138" r="105" fill="none" stroke="#60A5FA" stroke-width="5" />
+              <path id="eye-arc" d="" fill="none" stroke="#FACC15" stroke-width="7" stroke-linecap="round" />
+              <circle id="eye-full-arc" cx="160" cy="138" r="105" fill="none" stroke="#FACC15" stroke-width="7" style="display:none;" />
+              <g id="eye-capsules"></g>
+              <circle id="eye-active-pod" cx="160" cy="243" r="8" fill="#EF4444" stroke="#FFFFFF" stroke-width="2.5" />
+              <circle cx="160" cy="138" r="8" fill="#FFFFFF" />
+            </svg>
+          </div>
+
+          <div>
+            <div class="clock-controls">
+              <button onclick="setEyeCapsules(0)">Départ (0)</button>
+              <button onclick="setEyeCapsules(8)">1/4 tour</button>
+              <button onclick="setEyeCapsules(16)">1/2 tour</button>
+              <button onclick="setEyeCapsules(32)">Tour complet (32)</button>
+            </div>
+
+            <label for="eye-slider" style="font-weight:700; font-size:0.92rem; color:var(--uk-navy);">
+              Rotation de ta capsule rouge : <span id="eye-cap-label">8 / 32 capsules</span>
+            </label>
+            <input id="eye-slider" type="range" min="0" max="32" value="8" oninput="updateLondonEye(Number(this.value))" />
+
+            <div class="metric-grid">
+              <div class="metric-box">
+                <div class="metric-label">Distance Travelled</div>
+                <div class="metric-val" id="eye-dist-val">94.2 m</div>
+                <div class="metric-sub" id="eye-pct-val">25% of circumference</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Angle / Formula</div>
+                <div class="metric-val" id="eye-ang-val">90&deg;</div>
+                <div class="metric-sub">C = &pi; &times; 120 &approx; 377 m</div>
+              </div>
+            </div>
+
+            <div class="unroll-wrap">
+              <div style="font-size:0.84rem; font-weight:700; color:var(--uk-navy);">
+                Déroulement du cercle comparé au diamètre (d = 120 m) :
+              </div>
+              <div class="unroll-track">
+                <div class="unroll-fill" id="eye-unroll-fill"></div>
+              </div>
+              <div class="unroll-ticks">
+                <span class="unroll-tick" style="left:0%; transform:none;">0 m</span>
+                <span class="unroll-tick" style="left:31.83%;">1d (120m)</span>
+                <span class="unroll-tick" style="left:63.66%;">2d (240m)</span>
+                <span class="unroll-tick" style="left:95.49%; color:var(--uk-red);">3d</span>
+                <span class="unroll-tick" style="left:100%; transform:translateX(-100%); color:var(--uk-navy);">&pi;d</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="card">
       <div class="toolbar no-print">
         <div class="btn-group" role="group" aria-label="Mode d'affichage du script">
@@ -365,18 +776,21 @@
           <button id="btn-bilingual" onclick="setMode('bilingual')">Mode Aide bilingue</button>
           <button id="btn-blanks" onclick="setMode('blanks')">Mode Fiche à trous</button>
         </div>
-        <button class="print-btn" onclick="window.print()">Imprimer / PDF élève</button>
+        <button class="print-btn" onclick="window.print()">Imprimer / PDF rapide</button>
       </div>
 
       <div class="blanks-bar no-print" id="blanks-bar">
         <button onclick="checkBlanks()">Vérifier</button>
-        <button id="btn-hints" onclick="toggleHints()">Afficher les indices FR</button>
+        <button id="btn-hints" onclick="toggleHints()">Indices FR</button>
+        <button id="btn-wb" onclick="toggleWordBank()">Banque de mots</button>
         <button onclick="revealBlanks()">Tout révéler</button>
         <button onclick="resetBlanks()">Recommencer</button>
         <span class="blanks-score" id="blanks-score">Clique dans une case et tape le mot en anglais</span>
       </div>
 
-      <h2>2. Lesson Script <span class="no-print" id="script-hint" style="font-size:0.85rem; font-weight:400; color:var(--muted);">(clic sur un mot bleu = prononciation UK)</span></h2>
+      <div class="word-bank no-print" id="word-bank"></div>
+
+      <h2>4. Lesson Script <span class="no-print" id="script-hint" style="font-size:0.85rem; font-weight:400; color:var(--muted);">(clic sur un mot bleu = prononciation UK)</span></h2>
 
       <div id="script-container">
         <div class="script-section">
@@ -420,7 +834,7 @@
     </section>
 
     <section class="card">
-      <h2>3. Maths Glossary (British English &harr; Français)</h2>
+      <h2>5. Maths Glossary (British English &harr; Français)</h2>
       <table>
         <thead>
           <tr>
@@ -435,7 +849,7 @@
     </section>
 
     <section class="card quiz-card no-print">
-      <h2>4. Quick Challenge (Check your Maths in English!)</h2>
+      <h2>6. Quick Challenge (5 Questions in English!)</h2>
 
       <div class="quiz-item">
         <strong>Q1.</strong> On the London Eye, the diameter is 120 m. What is the <em>radius</em>?
@@ -460,11 +874,36 @@
       <div class="quiz-item">
         <strong>Q3.</strong> On Big Ben's clock face, what angle do the hands form at 2 o'clock?
         <div class="quiz-options">
-          <button onclick="checkQuiz(this, false, 'q3')">30&deg;</button>
-          <button onclick="checkQuiz(this, true, 'q3')">60&deg;</button>
-          <button onclick="checkQuiz(this, false, 'q3')">90&deg;</button>
+          <button onclick="checkQuiz(this, false, 'q3')">30&deg; (acute)</button>
+          <button onclick="checkQuiz(this, true, 'q3')">60&deg; (acute)</button>
+          <button onclick="checkQuiz(this, false, 'q3')">90&deg; (right)</button>
         </div>
         <div id="q3" class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-item">
+        <strong>Q4.</strong> Which formula gives the <em>area</em> of a disc?
+        <div class="quiz-options">
+          <button onclick="checkQuiz(this, false, 'q4')">A = &pi; &times; d</button>
+          <button onclick="checkQuiz(this, false, 'q4')">A = 2 &times; &pi; &times; r</button>
+          <button onclick="checkQuiz(this, true, 'q4')">A = &pi; &times; r&sup2;</button>
+        </div>
+        <div id="q4" class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-item">
+        <strong>Q5.</strong> What is the difference between a <em>circle</em> and a <em>disc</em>?
+        <div class="quiz-options">
+          <button onclick="checkQuiz(this, true, 'q5')">Circle = outline, Disc = surface inside</button>
+          <button onclick="checkQuiz(this, false, 'q5')">Circle = surface inside, Disc = outline</button>
+          <button onclick="checkQuiz(this, false, 'q5')">They are exactly the same</button>
+        </div>
+        <div id="q5" class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-total">
+        <span id="quiz-score-text">Quiz Score: 0 / 5 — Answer the questions above!</span>
+        <button onclick="resetQuiz()">Reset Quiz</button>
       </div>
     </section>
 
@@ -484,11 +923,61 @@
       { en: "Area", fr: "Aire", note: "A = π × r²" },
       { en: "Squared", fr: "Au carré", note: "r² = radius squared" },
       { en: "Decimal point", fr: "Virgule décimale", note: "3.14 au lieu de 3,14" },
-      { en: "Right angle", fr: "Angle droit", note: "90° (3 o'clock)" },
+      { en: "Acute angle", fr: "Angle aigu", note: "Moins de 90° (1h, 2h)" },
+      { en: "Right angle", fr: "Angle droit", note: "90° (3 o'clock, 9 o'clock)" },
+      { en: "Obtuse angle", fr: "Angle obtus", note: "Entre 90° et 180° (4h, 5h)" },
       { en: "Straight angle", fr: "Angle plat", note: "180° (6 o'clock)" }
     ];
 
-    let hintsVisible = false;
+    const GEO_DATA = {
+      centre: {
+        title: "Centre (O)",
+        speak: "centre",
+        fr: "Centre — orthographe UK (center aux US)",
+        desc: "Every point on the circle is at the same distance from the centre O. It is also the centre of symmetry."
+      },
+      circle: {
+        title: "Circle",
+        speak: "circle",
+        fr: "Cercle (le contour uniquement)",
+        desc: "The closed curved line where all points are at distance r from the centre O. Its length is the circumference."
+      },
+      disc: {
+        title: "Disc",
+        speak: "disc",
+        fr: "Disque (la surface intérieure)",
+        desc: "All the points inside and on the circle. We calculate its area with A = π × r²."
+      },
+      radius: {
+        title: "Radius (r)",
+        speak: "radius",
+        fr: "Rayon (pluriel irrégulier : radii)",
+        desc: "A segment from the centre O to any point on the circle. Its length is half the diameter (r = d ÷ 2)."
+      },
+      diameter: {
+        title: "Diameter (d = 2r)",
+        speak: "diameter",
+        fr: "Diamètre",
+        desc: "A chord that passes through the centre O. It is the longest possible chord and equals twice the radius."
+      },
+      chord: {
+        title: "Chord",
+        speak: "chord",
+        fr: "Corde (prononciation : /kɔːd/)",
+        desc: "A straight segment joining any two points on the circle. A diameter is a special chord."
+      },
+      arc: {
+        title: "Arc",
+        speak: "arc",
+        fr: "Arc de cercle",
+        desc: "A curved part of the circle between two points on its outline."
+      }
+    };
+
+    let currentGeo = "centre";
+    let geoGameActive = false;
+    let geoTarget = null;
+    let geoStreak = 0;
 
     function speakUK(text) {
       if (!("speechSynthesis" in window)) return;
@@ -502,6 +991,282 @@
       window.speechSynthesis.speak(utter);
     }
 
+    function highlightGeo(key) {
+      const ids = ["disc", "circle", "arc", "diameter", "radius", "chord", "centre"];
+      ids.forEach(id => {
+        const el = document.getElementById("el-" + id);
+        if (!el) return;
+        const active = id === key;
+        if (id === "disc") {
+          el.setAttribute("fill-opacity", active ? "0.62" : "0.18");
+        } else if (id === "centre") {
+          el.setAttribute("r", active ? "11" : "8");
+          el.setAttribute("fill", active ? "#FACC15" : "#FFFFFF");
+        } else {
+          el.setAttribute("stroke-width", active ? "9" : "4");
+          el.setAttribute("opacity", active ? "1" : "0.45");
+        }
+      });
+    }
+
+    function selectGeo(key) {
+      currentGeo = key;
+      const info = GEO_DATA[key];
+      document.getElementById("geo-title").textContent = info.title;
+      document.getElementById("geo-fr").textContent = info.fr;
+      document.getElementById("geo-desc").textContent = info.desc;
+      document.querySelectorAll(".geo-pill").forEach(btn => {
+        btn.classList.toggle("active-pill", btn.dataset.key === key);
+      });
+      highlightGeo(key);
+      speakUK(info.speak);
+    }
+
+    function nextGeoTarget() {
+      const keys = Object.keys(GEO_DATA);
+      let pick = keys[Math.floor(Math.random() * keys.length)];
+      if (pick === geoTarget) pick = keys[(keys.indexOf(pick) + 1) % keys.length];
+      geoTarget = pick;
+      const prompt = document.getElementById("geo-challenge-prompt");
+      prompt.innerHTML = `Click on the <span style="color:#C8102E; text-decoration:underline;">${GEO_DATA[geoTarget].speak.toUpperCase()}</span> on the diagram! (Streak: ${geoStreak})`;
+      speakUK("Find the " + GEO_DATA[geoTarget].speak);
+    }
+
+    function toggleGeoGame() {
+      geoGameActive = !geoGameActive;
+      const box = document.getElementById("geo-challenge-box");
+      const btn = document.getElementById("geo-game-btn");
+      if (geoGameActive) {
+        geoStreak = 0;
+        box.classList.add("open");
+        btn.textContent = "Arrêter le défi schéma";
+        document.getElementById("geo-challenge-feedback").textContent = "";
+        ["disc", "circle", "arc", "diameter", "radius", "chord", "centre"].forEach(id => {
+          const el = document.getElementById("el-" + id);
+          if (id === "disc") el.setAttribute("fill-opacity", "0.22");
+          else if (id === "centre") { el.setAttribute("r", "9"); el.setAttribute("fill", "#FFFFFF"); }
+          else { el.setAttribute("stroke-width", "6"); el.setAttribute("opacity", "1"); }
+        });
+        nextGeoTarget();
+      } else {
+        box.classList.remove("open");
+        btn.innerHTML = "&#127919; Défi schéma : clique sur le bon mot";
+        selectGeo(currentGeo);
+      }
+    }
+
+    function handleGeoClick(key) {
+      if (!geoGameActive) {
+        selectGeo(key);
+        return;
+      }
+      const fb = document.getElementById("geo-challenge-feedback");
+      if (key === geoTarget) {
+        geoStreak++;
+        fb.style.color = "#15803D";
+        fb.textContent = `Bravo! That is the ${GEO_DATA[key].speak} (${GEO_DATA[key].fr.split("—")[0].trim()}).`;
+        highlightGeo(key);
+        setTimeout(() => { if (geoGameActive) nextGeoTarget(); }, 1100);
+      } else {
+        geoStreak = 0;
+        fb.style.color = "#C8102E";
+        fb.textContent = `Oops! You clicked on the ${GEO_DATA[key].speak}. Try again!`;
+      }
+    }
+
+    function switchLab(name) {
+      document.getElementById("tab-bigben").classList.toggle("active", name === "bigben");
+      document.getElementById("tab-eye").classList.toggle("active", name === "eye");
+      document.getElementById("pane-bigben").classList.toggle("active-pane", name === "bigben");
+      document.getElementById("pane-eye").classList.toggle("active-pane", name === "eye");
+    }
+
+    const ROMANS = ["XII", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
+    let currentClockHour = 3;
+
+    function buildBigBenMarks() {
+      const g = document.getElementById("bb-marks");
+      const ns = "http://www.w3.org/2000/svg";
+      for (let i = 0; i < 12; i++) {
+        const hourVal = i === 0 ? 12 : i;
+        const rad = (i * 30 - 90) * Math.PI / 180;
+        const x1 = 150 + 106 * Math.cos(rad);
+        const y1 = 150 + 106 * Math.sin(rad);
+        const x2 = 150 + 116 * Math.cos(rad);
+        const y2 = 150 + 116 * Math.sin(rad);
+
+        const tick = document.createElementNS(ns, "line");
+        tick.setAttribute("x1", x1); tick.setAttribute("y1", y1);
+        tick.setAttribute("x2", x2); tick.setAttribute("y2", y2);
+        tick.setAttribute("stroke", "#1E293B");
+        tick.setAttribute("stroke-width", i % 3 === 0 ? "4" : "2.5");
+        g.appendChild(tick);
+
+        const tx = 150 + 92 * Math.cos(rad);
+        const ty = 150 + 92 * Math.sin(rad) + 5;
+        const txt = document.createElementNS(ns, "text");
+        txt.setAttribute("x", tx);
+        txt.setAttribute("y", ty);
+        txt.setAttribute("text-anchor", "middle");
+        txt.setAttribute("font-size", "13");
+        txt.setAttribute("font-weight", "800");
+        txt.setAttribute("fill", "#1E293B");
+        txt.style.cursor = "pointer";
+        txt.textContent = ROMANS[i];
+        txt.addEventListener("click", () => updateBigBen(hourVal));
+        g.appendChild(txt);
+      }
+    }
+
+    function getBigBenData(h) {
+      const steps = h === 12 ? 0 : Math.min(h, 12 - h);
+      const deg = steps * 30;
+      if (h === 12) return { deg: 360, steps: 12, en: "Full / Zero angle", fr: "Angle plein (360°) ou nul (0°)" };
+      if (deg < 90) return { deg, steps, en: "Acute angle", fr: "Angle aigu (< 90°)" };
+      if (deg === 90) return { deg, steps, en: "Right angle", fr: "Angle droit (90°)" };
+      if (deg < 180) return { deg, steps, en: "Obtuse angle", fr: "Angle obtus (entre 90° et 180°)" };
+      return { deg, steps, en: "Straight angle", fr: "Angle plat (180° = diamètre)" };
+    }
+
+    function updateBigBen(h) {
+      currentClockHour = h;
+      document.getElementById("clock-slider").value = h;
+      document.getElementById("bb-time-label").textContent = `${h} o'clock`;
+
+      const rad = ((h % 12) * 30 - 90) * Math.PI / 180;
+      const hx = 150 + 68 * Math.cos(rad);
+      const hy = 150 + 68 * Math.sin(rad);
+      const hand = document.getElementById("bb-hour-hand");
+      hand.setAttribute("x2", hx);
+      hand.setAttribute("y2", hy);
+
+      const sector = document.getElementById("bb-sector");
+      const fullCircle = document.getElementById("bb-full-sector");
+      const rightMark = document.getElementById("bb-right-mark");
+
+      if (h === 12) {
+        sector.setAttribute("d", "");
+        fullCircle.style.display = "block";
+        rightMark.style.display = "none";
+      } else {
+        fullCircle.style.display = "none";
+        const sr = 95;
+        const sx = 150 + sr * Math.cos(rad);
+        const sy = 150 + sr * Math.sin(rad);
+        const sweep = h <= 6 ? 1 : 0;
+        sector.setAttribute("d", `M 150 150 L 150 ${150 - sr} A ${sr} ${sr} 0 0 ${sweep} ${sx} ${sy} Z`);
+
+        if (h === 3) {
+          rightMark.setAttribute("d", "M 150 130 L 170 130 L 170 150");
+          rightMark.style.display = "block";
+        } else if (h === 9) {
+          rightMark.setAttribute("d", "M 150 130 L 130 130 L 130 150");
+          rightMark.style.display = "block";
+        } else {
+          rightMark.style.display = "none";
+        }
+      }
+
+      const info = getBigBenData(h);
+      document.getElementById("bb-angle-val").textContent = h === 12 ? "0° / 360°" : `${info.deg}°`;
+      document.getElementById("bb-calc-txt").textContent = h === 12
+        ? "12 × 30° = 360° (full turn)"
+        : `${info.steps} × 30° = ${info.deg}°`;
+      document.getElementById("bb-type-en").textContent = info.en;
+      document.getElementById("bb-type-fr").textContent = info.fr;
+
+      const sentence = h === 12
+        ? "At 12 o'clock, both hands point up: 0 degrees (or a full 360-degree circle)."
+        : `At ${h} o'clock, the hands form a ${info.deg}-degree ${info.en.toLowerCase()}.`;
+      document.getElementById("bb-sentence").textContent = sentence;
+    }
+
+    function stepClock(delta) {
+      let next = currentClockHour + delta;
+      if (next > 12) next = 1;
+      if (next < 1) next = 12;
+      updateBigBen(next);
+    }
+
+    function randomClock() {
+      let pick = Math.floor(Math.random() * 12) + 1;
+      if (pick === currentClockHour) pick = (pick % 12) + 1;
+      updateBigBen(pick);
+    }
+
+    function speakClock() {
+      speakUK(document.getElementById("bb-sentence").textContent);
+    }
+
+    function buildLondonEye() {
+      const ns = "http://www.w3.org/2000/svg";
+      const spokes = document.getElementById("eye-spokes");
+      const capsules = document.getElementById("eye-capsules");
+      for (let i = 0; i < 16; i++) {
+        const rad = i * 2 * Math.PI / 16;
+        const line = document.createElementNS(ns, "line");
+        line.setAttribute("x1", 160);
+        line.setAttribute("y1", 138);
+        line.setAttribute("x2", 160 + 105 * Math.cos(rad));
+        line.setAttribute("y2", 138 + 105 * Math.sin(rad));
+        line.setAttribute("stroke", "#475569");
+        line.setAttribute("stroke-width", "1.5");
+        spokes.appendChild(line);
+      }
+      for (let i = 0; i < 32; i++) {
+        const rad = (90 + i * 360 / 32) * Math.PI / 180;
+        const dot = document.createElementNS(ns, "circle");
+        dot.setAttribute("cx", 160 + 105 * Math.cos(rad));
+        dot.setAttribute("cy", 138 + 105 * Math.sin(rad));
+        dot.setAttribute("r", "3.5");
+        dot.setAttribute("fill", "#93C5FD");
+        capsules.appendChild(dot);
+      }
+    }
+
+    function setEyeCapsules(val) {
+      document.getElementById("eye-slider").value = val;
+      updateLondonEye(val);
+    }
+
+    function updateLondonEye(caps) {
+      const frac = caps / 32;
+      const deg = Math.round(frac * 360);
+      const dist = (Math.PI * 120 * frac).toFixed(1);
+      const pct = Math.round(frac * 100);
+
+      document.getElementById("eye-cap-label").textContent = `${caps} / 32 capsules`;
+      document.getElementById("eye-dist-val").textContent = `${dist} m`;
+      document.getElementById("eye-pct-val").textContent = `${pct}% of one full rotation`;
+      document.getElementById("eye-ang-val").textContent = `${deg}°`;
+      document.getElementById("eye-unroll-fill").style.width = `${pct}%`;
+
+      const rad = (90 + frac * 360) * Math.PI / 180;
+      const px = 160 + 105 * Math.cos(rad);
+      const py = 138 + 105 * Math.sin(rad);
+      const pod = document.getElementById("eye-active-pod");
+      pod.setAttribute("cx", px);
+      pod.setAttribute("cy", py);
+
+      const arc = document.getElementById("eye-arc");
+      const fullArc = document.getElementById("eye-full-arc");
+      if (caps === 0) {
+        arc.setAttribute("d", "");
+        fullArc.style.display = "none";
+      } else if (caps === 32) {
+        arc.setAttribute("d", "");
+        fullArc.style.display = "block";
+      } else {
+        fullArc.style.display = "none";
+        const largeArc = frac > 0.5 ? 1 : 0;
+        arc.setAttribute("d", `M 160 243 A 105 105 0 ${largeArc} 1 ${px} ${py}`);
+      }
+    }
+
+    let hintsVisible = false;
+    let wordBankVisible = false;
+    let lastFocusedBlank = null;
+
     const vocabNodes = document.querySelectorAll(".vocab");
     vocabNodes.forEach(node => {
       node.dataset.en = node.textContent.trim();
@@ -513,23 +1278,60 @@
       });
     });
 
+    function buildWordBank() {
+      const wb = document.getElementById("word-bank");
+      wb.innerHTML = "";
+      const uniqueWords = Array.from(new Set(Array.from(vocabNodes).map(n => n.dataset.en)));
+      uniqueWords.sort(() => Math.random() - 0.5);
+      uniqueWords.forEach(word => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "wb-chip";
+        chip.textContent = word;
+        chip.addEventListener("click", () => {
+          const allInputs = Array.from(document.querySelectorAll(".blank-input"));
+          const targetInput = (lastFocusedBlank && document.body.contains(lastFocusedBlank) && !lastFocusedBlank.classList.contains("correct"))
+            ? lastFocusedBlank
+            : allInputs.find(inp => !inp.classList.contains("correct"));
+          if (!targetInput) return;
+          targetInput.value = word;
+          targetInput.dispatchEvent(new Event("input"));
+          targetInput.dispatchEvent(new Event("blur"));
+          if (targetInput.classList.contains("correct")) {
+            const nextEmpty = allInputs.find(inp => !inp.classList.contains("correct"));
+            if (nextEmpty) nextEmpty.focus();
+          }
+          refreshWordBankStates();
+        });
+        wb.appendChild(chip);
+      });
+    }
+
+    function refreshWordBankStates() {
+      const allInputs = Array.from(document.querySelectorAll(".blank-input"));
+      document.querySelectorAll(".wb-chip").forEach(chip => {
+        const w = chip.textContent.toLowerCase();
+        const remaining = allInputs.some(inp => inp.dataset.en.toLowerCase() === w && !inp.classList.contains("correct"));
+        chip.classList.toggle("used", !remaining);
+      });
+    }
+
     function setMode(mode) {
       document.body.className = "mode-" + mode;
       document.querySelectorAll(".btn-group button").forEach(b => b.classList.remove("active"));
       document.getElementById("btn-" + mode).classList.add("active");
 
       hintsVisible = false;
-      const btnHints = document.getElementById("btn-hints");
-      if (btnHints) btnHints.textContent = "Afficher les indices FR";
-      const scoreEl = document.getElementById("blanks-score");
-      if (scoreEl) scoreEl.textContent = "Clique dans une case et tape le mot en anglais";
+      wordBankVisible = false;
+      lastFocusedBlank = null;
+      document.getElementById("btn-hints").textContent = "Indices FR";
+      document.getElementById("btn-wb").textContent = "Banque de mots";
+      document.getElementById("word-bank").classList.remove("open");
+      document.getElementById("blanks-score").textContent = "Clique dans une case et tape le mot en anglais";
 
-      const hintEl = document.getElementById("script-hint");
-      if (hintEl) {
-        hintEl.textContent = mode === "blanks"
-          ? "(tape les mots manquants : vert = juste, rouge = erreur)"
-          : "(clic sur un mot bleu = prononciation UK)";
-      }
+      document.getElementById("script-hint").textContent = mode === "blanks"
+        ? "(tape les mots manquants : vert = juste, rouge = erreur)"
+        : "(clic sur un mot bleu = prononciation UK)";
 
       vocabNodes.forEach(node => {
         const en = node.dataset.en;
@@ -552,6 +1354,8 @@
           input.setAttribute("aria-label", "Mot manquant (" + fr + ")");
           input.style.width = Math.max(en.length + 3, 9) + "ch";
 
+          input.addEventListener("focus", () => { lastFocusedBlank = input; });
+
           input.addEventListener("input", () => {
             const val = input.value.trim().toLowerCase();
             const target = en.toLowerCase();
@@ -566,6 +1370,7 @@
             } else {
               input.classList.remove("correct", "wrong");
             }
+            refreshWordBankStates();
           });
 
           input.addEventListener("blur", () => {
@@ -597,6 +1402,8 @@
           node.appendChild(input);
         }
       });
+
+      if (mode === "blanks") buildWordBank();
     }
 
     function checkBlanks() {
@@ -614,16 +1421,21 @@
         }
       });
       document.getElementById("blanks-score").textContent = `Score : ${score} / ${inputs.length}`;
+      refreshWordBankStates();
     }
 
     function toggleHints() {
       hintsVisible = !hintsVisible;
-      document.getElementById("btn-hints").textContent = hintsVisible
-        ? "Masquer les indices FR"
-        : "Afficher les indices FR";
+      document.getElementById("btn-hints").textContent = hintsVisible ? "Masquer indices FR" : "Indices FR";
       document.querySelectorAll(".blank-input").forEach(input => {
         input.placeholder = hintsVisible ? input.dataset.fr : "";
       });
+    }
+
+    function toggleWordBank() {
+      wordBankVisible = !wordBankVisible;
+      document.getElementById("word-bank").classList.toggle("open", wordBankVisible);
+      document.getElementById("btn-wb").textContent = wordBankVisible ? "Masquer banque" : "Banque de mots";
     }
 
     function revealBlanks() {
@@ -634,6 +1446,7 @@
         input.classList.add("correct");
       });
       document.getElementById("blanks-score").textContent = `Correction affichée (${inputs.length} / ${inputs.length})`;
+      refreshWordBankStates();
     }
 
     function resetBlanks() {
@@ -642,6 +1455,7 @@
         input.classList.remove("correct", "wrong");
       });
       document.getElementById("blanks-score").textContent = "Clique dans une case et tape le mot en anglais";
+      refreshWordBankStates();
     }
 
     const tbody = document.getElementById("glossary-body");
@@ -658,10 +1472,12 @@
       tbody.appendChild(tr);
     });
 
+    const quizResults = {};
     function checkQuiz(btn, isCorrect, targetId) {
       const group = btn.parentElement.querySelectorAll("button");
       group.forEach(b => b.classList.remove("quiz-correct", "quiz-wrong"));
       const fb = document.getElementById(targetId);
+      quizResults[targetId] = isCorrect;
       if (isCorrect) {
         btn.classList.add("quiz-correct");
         fb.style.color = "#15803D";
@@ -669,9 +1485,34 @@
       } else {
         btn.classList.add("quiz-wrong");
         fb.style.color = "#C8102E";
-        fb.textContent = "Not quite — check the formula or the glossary and try again!";
+        fb.textContent = "Not quite — check the interactive lab or the glossary and try again!";
+      }
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      const total = 5;
+      const right = Object.values(quizResults).filter(Boolean).length;
+      const el = document.getElementById("quiz-score-text");
+      if (right === total) {
+        el.textContent = `Quiz Score: ${right} / ${total} — Brilliant! You are a London Maths Champion!`;
+      } else {
+        el.textContent = `Quiz Score: ${right} / ${total}`;
       }
     }
+
+    function resetQuiz() {
+      Object.keys(quizResults).forEach(k => delete quizResults[k]);
+      document.querySelectorAll(".quiz-options button").forEach(b => b.classList.remove("quiz-correct", "quiz-wrong"));
+      document.querySelectorAll(".quiz-feedback").forEach(f => f.textContent = "");
+      document.getElementById("quiz-score-text").textContent = "Quiz Score: 0 / 5 — Answer the questions above!";
+    }
+
+    buildBigBenMarks();
+    updateBigBen(3);
+    buildLondonEye();
+    updateLondonEye(8);
+    highlightGeo("centre");
   </script>
 </body>
 </html>
