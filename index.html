@@ -25,7 +25,6 @@
       line-height: 1.85;
     }
 
-    /* Header */
     header {
       background: linear-gradient(135deg, var(--uk-navy) 0%, #0F2F7A 70%, var(--uk-red) 100%);
       color: white;
@@ -61,7 +60,6 @@
       flex-wrap: wrap;
     }
 
-    /* Video player */
     .video-box {
       position: relative;
       width: 100%;
@@ -79,7 +77,6 @@
       background: #0B132B;
     }
 
-    /* Toolbar */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -119,7 +116,6 @@
     }
     button.print-btn:hover { background: #A40D25; color: white; }
 
-    /* Interactive blanks control bar */
     .blanks-bar {
       display: none;
       flex-wrap: wrap;
@@ -143,7 +139,6 @@
       font-size: 0.92rem;
     }
 
-    /* Interactive Script */
     .script-section { margin-bottom: 1.2rem; }
     .script-section h3 {
       font-size: 1rem;
@@ -154,7 +149,6 @@
     }
     .script-text { font-size: 1.08rem; margin: 0; }
 
-    /* Vocab tokens */
     .vocab {
       position: relative;
       display: inline-block;
@@ -169,7 +163,6 @@
     }
     .vocab:hover { background: #DBEAFE; }
 
-    /* Tooltip in Expert mode */
     body.mode-expert .vocab::after {
       content: attr(data-fr);
       position: absolute;
@@ -194,7 +187,6 @@
       transform: translateX(-50%) scale(1);
     }
 
-    /* Inline bilingual Ruby styling */
     ruby { ruby-position: over; }
     rt {
       font-size: 0.72em;
@@ -203,7 +195,6 @@
       padding: 0 2px;
     }
 
-    /* Interactive Fill-in-the-blanks mode */
     body.mode-blanks .vocab {
       background: transparent;
       border: none;
@@ -249,7 +240,6 @@
       box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
     }
 
-    /* Glossary Table */
     table {
       width: 100%;
       border-collapse: collapse;
@@ -271,7 +261,6 @@
       border-radius: 6px;
     }
 
-    /* Quick Quiz */
     .quiz-item {
       padding: 0.85rem;
       border: 1px solid var(--border);
@@ -300,12 +289,8 @@
       font-size: 0.9rem;
     }
 
-    /* Print Header (hidden on screen, visible on PDF) */
     .print-only-header { display: none; }
 
-    /* =========================================
-       PRINT / PDF A4 STYLESHEET
-       ========================================= */
     @media print {
       @page { size: A4; margin: 1.4cm; }
       body { background: white; color: black; font-size: 10.5pt; line-height: 1.6; }
@@ -351,7 +336,6 @@
 
   <main class="container">
 
-    <!-- En-tête fiche élève (visible uniquement à l'impression PDF) -->
     <div class="print-only-header">
       <div>
         <strong>ENGLISH DAY — MATHEMATICS (5ème)</strong><br />
@@ -363,7 +347,6 @@
       </div>
     </div>
 
-    <!-- 1. VIDÉO MANIM -->
     <section class="card video-card">
       <h2>1. Animated Lesson Video (Manim)</h2>
       <div class="video-box">
@@ -375,7 +358,6 @@
       </div>
     </section>
 
-    <!-- 2. SCRIPT INTERACTIF & IMPRIMABLE -->
     <section class="card">
       <div class="toolbar no-print">
         <div class="btn-group" role="group" aria-label="Mode d'affichage du script">
@@ -386,7 +368,6 @@
         <button class="print-btn" onclick="window.print()">Imprimer / PDF élève</button>
       </div>
 
-      <!-- Barre d'actions spécifique au Mode Fiche à trous -->
       <div class="blanks-bar no-print" id="blanks-bar">
         <button onclick="checkBlanks()">Vérifier</button>
         <button id="btn-hints" onclick="toggleHints()">Afficher les indices FR</button>
@@ -438,7 +419,6 @@
       </div>
     </section>
 
-    <!-- 3. LEXIQUE AUDIO & IMPRIMABLE -->
     <section class="card">
       <h2>3. Maths Glossary (British English &harr; Français)</h2>
       <table>
@@ -454,7 +434,6 @@
       </table>
     </section>
 
-    <!-- 4. MINI QUIZ INTERACTIF (masqué à l'impression) -->
     <section class="card quiz-card no-print">
       <h2>4. Quick Challenge (Check your Maths in English!)</h2>
 
@@ -573,7 +552,6 @@
           input.setAttribute("aria-label", "Mot manquant (" + fr + ")");
           input.style.width = Math.max(en.length + 3, 9) + "ch";
 
-          // Validation en direct pendant la frappe
           input.addEventListener("input", () => {
             const val = input.value.trim().toLowerCase();
             const target = en.toLowerCase();
@@ -590,7 +568,6 @@
             }
           });
 
-          // Validation dès qu'on quitte la case
           input.addEventListener("blur", () => {
             const val = input.value.trim().toLowerCase();
             const target = en.toLowerCase();
@@ -600,7 +577,6 @@
             }
           });
 
-          // Validation à la touche Entrée (+ saut à la case suivante si juste)
           input.addEventListener("keydown", (e) => {
             if (e.key === "Enter") {
               const val = input.value.trim().toLowerCase();
