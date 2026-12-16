@@ -1422,3 +1422,99 @@
           input.classList.add("wrong");
         }
       });
+      document.getElementById("blanks-score").textContent = `Score : ${score} / ${inputs.length}`;
+      refreshWordBankStates();
+    }
+
+    function toggleHints() {
+      hintsVisible = !hintsVisible;
+      document.getElementById("btn-hints").textContent = hintsVisible ? "Masquer indices FR" : "Indices FR";
+      document.querySelectorAll(".blank-input").forEach(input => {
+        input.placeholder = hintsVisible ? input.dataset.fr : "";
+      });
+    }
+
+    function toggleWordBank() {
+      wordBankVisible = !wordBankVisible;
+      document.getElementById("word-bank").classList.toggle("open", wordBankVisible);
+      document.getElementById("btn-wb").textContent = wordBankVisible ? "Masquer banque" : "Banque de mots";
+    }
+
+    function revealBlanks() {
+      const inputs = document.querySelectorAll(".blank-input");
+      inputs.forEach(input => {
+        input.value = input.dataset.en;
+        input.classList.remove("wrong");
+        input.classList.add("correct");
+      });
+      document.getElementById("blanks-score").textContent = `Correction affichée (${inputs.length} / ${inputs.length})`;
+      refreshWordBankStates();
+    }
+
+    function resetBlanks() {
+      document.querySelectorAll(".blank-input").forEach(input => {
+        input.value = "";
+        input.classList.remove("correct", "wrong");
+      });
+      document.getElementById("blanks-score").textContent = "Clique dans une case et tape le mot en anglais";
+      refreshWordBankStates();
+    }
+
+    const tbody = document.getElementById("glossary-body");
+    GLOSSARY.forEach(item => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${item.en}</strong></td>
+        <td>${item.fr}</td>
+        <td>${item.note}</td>
+        <td class="speak-col">
+          <button class="speak-btn" onclick="speakUK('${item.en.replace(/'/g, "\\'")}')">&#128266; Listen</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    const quizResults = {};
+    function checkQuiz(btn, isCorrect, targetId) {
+      const group = btn.parentElement.querySelectorAll("button");
+      group.forEach(b => b.classList.remove("quiz-correct", "quiz-wrong"));
+      const fb = document.getElementById(targetId);
+      quizResults[targetId] = isCorrect;
+      if (isCorrect) {
+        btn.classList.add("quiz-correct");
+        fb.style.color = "#15803D";
+        fb.textContent = "Well done! Correct answer.";
+      } else {
+        btn.classList.add("quiz-wrong");
+        fb.style.color = "#C8102E";
+        fb.textContent = "Not quite — check the interactive lab or the glossary and try again!";
+      }
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      const total = 5;
+      const right = Object.values(quizResults).filter(Boolean).length;
+      const el = document.getElementById("quiz-score-text");
+      if (right === total) {
+        el.textContent = `Quiz Score: ${right} / ${total} — Brilliant! You are a London Maths Champion!`;
+      } else {
+        el.textContent = `Quiz Score: ${right} / ${total}`;
+      }
+    }
+
+    function resetQuiz() {
+      Object.keys(quizResults).forEach(k => delete quizResults[k]);
+      document.querySelectorAll(".quiz-options button").forEach(b => b.classList.remove("quiz-correct", "quiz-wrong"));
+      document.querySelectorAll(".quiz-feedback").forEach(f => f.textContent = "");
+      document.getElementById("quiz-score-text").textContent = "Quiz Score: 0 / 5 — Answer the questions above!";
+    }
+
+    buildBigBenMarks();
+    updateBigBen(3);
+    buildLondonEye();
+    updateLondonEye(8);
+    highlightGeo("centre");
+  </script>
+</body>
+</html>
