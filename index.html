@@ -7,37 +7,194 @@
   <style>
     :root {
       --uk-navy: #012169;
+      --uk-navy-dark: #001445;
       --uk-red: #C8102E;
-      --gold: #D97706;
-      --bg: #F8FAFC;
+      --uk-gold: #C99700;
+      --bg: #F4F6FA;
       --card: #FFFFFF;
       --text: #1E293B;
       --muted: #64748B;
-      --border: #E2E8F0;
+      --border: #DCE3EE;
+      --font-main: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-main);
       background: var(--bg);
       color: var(--text);
       line-height: 1.75;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    body.dys-mode {
+      --bg: #FAF3E0;
+      --card: #FFFDF7;
+      --text: #1F2937;
+      --border: #E6D9B8;
+      font-family: "OpenDyslexic", Verdana, Arial, sans-serif;
+      font-size: 1.08rem;
+      letter-spacing: 0.035em;
+      word-spacing: 0.14em;
+      line-height: 2.05;
+    }
+
+    .uk-top-ribbon {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--uk-navy) 0px,
+        var(--uk-navy) 28px,
+        #FFFFFF 28px,
+        #FFFFFF 33px,
+        var(--uk-red) 33px,
+        var(--uk-red) 55px,
+        #FFFFFF 55px,
+        #FFFFFF 60px
+      );
     }
 
     header {
-      background: linear-gradient(135deg, var(--uk-navy) 0%, #0F2F7A 70%, var(--uk-red) 100%);
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(125deg, rgba(1, 33, 105, 0.96) 0%, rgba(1, 33, 105, 0.90) 58%, rgba(200, 16, 46, 0.92) 100%),
+        repeating-linear-gradient(
+          -35deg,
+          transparent 0px,
+          transparent 36px,
+          rgba(255, 255, 255, 0.05) 36px,
+          rgba(255, 255, 255, 0.05) 48px
+        );
       color: white;
-      padding: 2rem 1.25rem 1.8rem;
+      padding: 1.8rem 1.25rem 1.7rem;
       text-align: center;
-      border-bottom: 4px solid var(--uk-red);
+      border-bottom: 4px solid var(--uk-gold);
     }
-    header h1 { margin: 0; font-size: 2.1rem; letter-spacing: -0.02em; }
-    header p { margin: 0.4rem 0 0; opacity: 0.92; font-size: 1rem; }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .roundel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.3rem 0.9rem 0.3rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      margin: 0.15rem 0 0;
+      font-size: 2.25rem;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    header p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 1rem;
+    }
+
+    .utility-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 3px 12px rgba(1, 33, 105, 0.06);
+    }
+    body.dys-mode .utility-bar { background: rgba(255, 253, 247, 0.97); }
+
+    .utility-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--uk-navy);
+      background: #EFF4FF;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-pills a:hover { background: var(--uk-navy); color: white; }
+
+    .class-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.2rem 0.45rem 0.2rem 0.65rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--uk-navy);
+    }
+    .timer-display {
+      min-width: 44px;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+    .timer-display.done { color: var(--uk-red); animation: pulse 0.8s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .timer-pill button {
+      padding: 0.16rem 0.45rem;
+      font-size: 0.76rem;
+      border-radius: 999px;
+    }
+
+    .tool-btn {
+      padding: 0.32rem 0.65rem;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .tool-btn.on {
+      background: var(--uk-navy);
+      color: white;
+      border-color: var(--uk-navy);
+    }
 
     .container {
-      max-width: 1020px;
-      margin: 1.5rem auto 3rem;
+      max-width: 1040px;
+      margin: 1.4rem auto 3.5rem;
       padding: 0 1rem;
     }
 
@@ -47,8 +204,9 @@
       gap: 0.75rem;
       align-items: center;
       justify-content: space-between;
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
+      background: linear-gradient(90deg, #EFF4FF 0%, #FFFFFF 100%);
+      border: 1px solid #C7D7F5;
+      border-left: 5px solid var(--uk-red);
       border-radius: 14px;
       padding: 1rem 1.25rem;
       margin-bottom: 1.5rem;
@@ -65,10 +223,10 @@
       align-items: center;
       gap: 0.4rem;
       text-decoration: none;
-      padding: 0.55rem 1rem;
+      padding: 0.52rem 1rem;
       border-radius: 9px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
     .pdf-link:hover { transform: translateY(-1px); opacity: 0.92; }
@@ -78,11 +236,15 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--uk-navy);
       border-radius: 14px;
       padding: 1.5rem;
       margin-bottom: 1.5rem;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 4px 16px rgba(1, 33, 105, 0.05);
+      scroll-margin-top: 72px;
     }
+    .card.red-top { border-top-color: var(--uk-red); }
+    .card.gold-top { border-top-color: var(--uk-gold); }
 
     h2 {
       margin-top: 0;
@@ -92,6 +254,19 @@
       align-items: center;
       gap: 0.5rem;
       flex-wrap: wrap;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--uk-red);
+      color: white;
+      font-size: 0.88rem;
+      font-weight: 800;
+      flex-shrink: 0;
     }
 
     .video-box {
@@ -115,10 +290,10 @@
       border: 1px solid var(--border);
       background: white;
       color: var(--text);
-      padding: 0.52rem 0.92rem;
+      padding: 0.5rem 0.9rem;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -136,10 +311,16 @@
     button.print-btn:hover { background: #A40D25; color: white; }
     button.accent-btn {
       background: #FEF3C7;
-      border-color: #F59E0B;
-      color: #92400E;
+      border-color: #EAB308;
+      color: #854D0E;
     }
-    button.accent-btn:hover { background: #FDE68A; color: #78350F; }
+    button.accent-btn:hover { background: #FDE68A; color: #713F12; }
+    button.navy-btn {
+      background: var(--uk-navy);
+      border-color: var(--uk-navy);
+      color: white;
+    }
+    button.navy-btn:hover { background: var(--uk-navy-dark); color: white; }
 
     .grid-2 {
       display: grid;
@@ -186,10 +367,11 @@
       border-radius: 10px;
       padding: 1rem;
     }
+    body.dys-mode .info-panel { background: #FFF8E7; }
     .info-panel h3 {
       margin: 0 0 0.25rem;
       color: var(--uk-navy);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -243,7 +425,8 @@
       border-radius: 10px;
       padding: 0.7rem 0.85rem;
     }
-    .metric-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    body.dys-mode .metric-box { background: #FFF8E7; }
+    .metric-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
     .metric-val { font-size: 1.25rem; font-weight: 800; color: var(--uk-navy); }
     .metric-sub { font-size: 0.82rem; color: var(--uk-red); font-weight: 600; }
 
@@ -309,12 +492,12 @@
       margin-bottom: 0.9rem;
     }
     body.mode-blanks .blanks-bar { display: flex; }
-    .blanks-bar button { padding: 0.4rem 0.75rem; font-size: 0.85rem; }
+    .blanks-bar button { padding: 0.4rem 0.75rem; font-size: 0.84rem; }
     .blanks-score {
       margin-left: auto;
       font-weight: 700;
       color: var(--uk-navy);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .word-bank {
@@ -324,14 +507,14 @@
       padding: 0.75rem;
       margin-bottom: 1.1rem;
       background: #FFFBEB;
-      border: 1px dashed #F59E0B;
+      border: 1px dashed #EAB308;
       border-radius: 10px;
     }
     body.mode-blanks .word-bank.open { display: flex; }
     .wb-chip {
       background: white;
-      border: 1px solid #F59E0B;
-      color: #92400E;
+      border: 1px solid #EAB308;
+      color: #854D0E;
       padding: 0.28rem 0.65rem;
       border-radius: 999px;
       font-size: 0.84rem;
@@ -349,7 +532,7 @@
       color: var(--uk-red);
       margin: 0 0 0.4rem;
     }
-    .script-text { font-size: 1.07rem; margin: 0; line-height: 1.9; }
+    .script-text { font-size: 1.07rem; margin: 0; line-height: 1.95; }
 
     .vocab {
       position: relative;
@@ -459,9 +642,117 @@
     }
     .speak-btn {
       padding: 0.25rem 0.55rem;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       border-radius: 6px;
     }
+    .uk-us-box {
+      margin-top: 1rem;
+      background: #F8FAFC;
+      border: 1px dashed #94A3B8;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+    }
+    .uk-us-box strong { color: var(--uk-navy); }
+
+    .listen-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .listen-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    @media (max-width: 620px) {
+      .listen-grid { grid-template-columns: 1fr; }
+    }
+    .listen-card {
+      text-align: left;
+      padding: 0.95rem 1rem;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      cursor: pointer;
+    }
+    .listen-card:hover { border-color: var(--uk-navy); background: #EFF6FF; }
+    .listen-card.ok { background: #DCFCE7; border-color: #16A34A; color: #166534; }
+    .listen-card.ko { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+    .listen-badge {
+      min-width: 58px;
+      height: 44px;
+      border-radius: 9px;
+      background: var(--uk-navy);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 0 0.4rem;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .listen-feedback {
+      margin-top: 0.85rem;
+      font-weight: 700;
+      min-height: 1.5rem;
+    }
+
+    .prob-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--uk-red);
+      border-radius: 12px;
+      padding: 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+    .prob-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: #DBEAFE;
+      color: var(--uk-navy);
+      margin-bottom: 0.45rem;
+    }
+    .prob-tag.us-tag { background: #FEE2E2; color: #991B1B; }
+    .prob-q { font-size: 1.06rem; font-weight: 700; color: var(--text); margin: 0 0 0.8rem; }
+    .prob-answer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+    .prob-input {
+      width: 150px;
+      padding: 0.5rem 0.75rem;
+      border: 2px solid #93C5FD;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--uk-navy);
+    }
+    .prob-input:focus { outline: none; border-color: var(--uk-navy); }
+    .prob-sol {
+      display: none;
+      margin-top: 0.8rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      background: #EFF6FF;
+      font-size: 0.92rem;
+    }
+    .prob-sol.open { display: block; }
 
     .quiz-item {
       padding: 0.9rem;
@@ -503,12 +794,78 @@
       gap: 0.5rem;
     }
 
+    .diploma-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .text-field {
+      padding: 0.5rem 0.8rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .text-field:focus { outline: none; border-color: var(--uk-navy); }
+    .diploma-preview {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(1, 33, 105, 0.12);
+      display: block;
+      background: white;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 20, 69, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: white;
+      border-radius: 18px;
+      padding: 1.8rem;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      border-top: 6px solid var(--uk-red);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .modal-card h3 { margin: 0 0 0.4rem; color: var(--uk-navy); font-size: 1.45rem; }
+    .qr-img {
+      width: 260px;
+      height: 260px;
+      margin: 0.8rem auto;
+      display: block;
+      border: 8px solid #F8FAFC;
+      border-radius: 12px;
+    }
+    .qr-url {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--uk-red);
+      word-break: break-all;
+      background: #FEF2F2;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
     .print-only-header { display: none; }
 
     @media print {
       @page { size: A4; margin: 1.4cm; }
-      body { background: white; color: black; font-size: 10.5pt; line-height: 1.6; }
-      header, .no-print, .pdf-banner, .video-card, .interactive-card, .toolbar, .blanks-bar, .word-bank, .quiz-card, .speak-col {
+      body { background: white !important; color: black !important; font-size: 10.5pt !important; line-height: 1.6 !important; letter-spacing: normal !important; word-spacing: normal !important; }
+      .uk-top-ribbon, header, .utility-bar, .no-print, .pdf-banner, .video-card, .interactive-card, .toolbar, .blanks-bar, .word-bank, .quiz-card, .speak-col, .modal-backdrop {
         display: none !important;
       }
       .container { max-width: 100%; margin: 0; padding: 0; }
@@ -545,17 +902,59 @@
 </head>
 <body class="mode-expert">
 
+  <div class="uk-top-ribbon"></div>
+
   <header>
-    <h1>Circles in London</h1>
-    <p>English Day • Mathematics Lesson (5ème) — Vocabulary, The London Eye &amp; Big Ben</p>
+    <div class="header-inner">
+      <div class="roundel-badge">
+        <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="14" fill="none" stroke="#C8102E" stroke-width="6" />
+          <rect x="2" y="16" width="36" height="8" rx="2" fill="#012169" />
+          <line x1="6" y1="20" x2="34" y2="20" stroke="#FFFFFF" stroke-width="2" />
+        </svg>
+        <span>Journée Anglophone &bull; Collège 5ème</span>
+      </div>
+      <h1>Circles in London</h1>
+      <p>Mathematics in British English — Vocabulary, The London Eye &amp; Big Ben</p>
+    </div>
   </header>
+
+  <nav class="utility-bar no-print" aria-label="Outils de classe et navigation">
+    <div class="utility-inner">
+      <div class="nav-pills">
+        <a href="#sec-video">Vidéo</a>
+        <a href="#sec-anatomy">Schéma</a>
+        <a href="#sec-lab">Labo</a>
+        <a href="#sec-script">Script</a>
+        <a href="#sec-glossary">Lexique</a>
+        <a href="#sec-challenges">Défis</a>
+        <a href="#sec-diploma">Diplôme</a>
+      </div>
+
+      <div class="class-tools">
+        <div class="timer-pill" title="Chronomètre de classe (carillon Big Ben à la fin)">
+          <span>&#9201;</span>
+          <span class="timer-display" id="timer-display">05:00</span>
+          <button onclick="setTimerPreset(180)">3m</button>
+          <button onclick="setTimerPreset(300)">5m</button>
+          <button onclick="setTimerPreset(600)">10m</button>
+          <button id="timer-toggle-btn" onclick="toggleTimer()">&#9654;</button>
+          <button onclick="resetTimer()">&#8634;</button>
+        </div>
+
+        <button class="tool-btn" id="btn-dys" onclick="toggleDysMode()" title="Activer le confort de lecture Dys">Aa Confort Dys</button>
+        <button class="tool-btn" onclick="openQrModal()" title="Afficher le QR Code en grand au tableau">&#9635; QR Code</button>
+        <button class="tool-btn" onclick="clearAllProgress()" title="Effacer la sauvegarde sur ce poste">Reset élève</button>
+      </div>
+    </div>
+  </nav>
 
   <main class="container">
 
     <div class="print-only-header">
       <div>
-        <strong>ENGLISH DAY — MATHEMATICS (5ème)</strong><br />
-        Topic: Circles, The London Eye &amp; Big Ben
+        <strong>JOURNÉE ANGLOPHONE — MATHEMATICS (5ème)</strong><br />
+        Topic: Circles in London — Vocabulary, The London Eye &amp; Big Ben
       </div>
       <div style="text-align:right;">
         Name: _______________________<br />
@@ -565,8 +964,8 @@
 
     <div class="pdf-banner no-print">
       <div class="pdf-banner-text">
-        <strong>Documents PDF de la séance</strong>
-        <div>Télécharge la fiche d'exercices élève ou consulte le script complet avec corrigé.</div>
+        <strong>Documents PDF officiels de la séance</strong>
+        <div>Télécharge la fiche d'exercices élève ou consulte le guide professeur complet avec corrigé.</div>
       </div>
       <div class="pdf-links">
         <a class="pdf-link pdf-student" href="./fiche_eleve_circles_in_london.pdf" target="_blank" download>
@@ -578,10 +977,14 @@
       </div>
     </div>
 
-    <section class="card video-card">
-      <h2>1. Animated Lesson Video (Manim) <span style="font-size:0.85rem; font-weight:400; color:var(--muted);">(sous-titres EN/FR activables via le bouton CC)</span></h2>
+    <section class="card video-card" id="sec-video">
+      <h2>
+        <span class="section-num">1</span>
+        Animated Lesson Video (Manim)
+        <span style="font-size:0.84rem; font-weight:400; color:var(--muted);">(sous-titres EN / FR activables via le bouton CC)</span>
+      </h2>
       <div class="video-box">
-        <video controls playsinline preload="metadata" crossorigin="anonymous">
+        <video controls playsinline preload="metadata">
           <source src="./LondonCircles_with_audio.mp4" type="video/mp4" />
           <track kind="subtitles" srclang="en" label="English (UK)" src="./london_circles_en.vtt" />
           <track kind="subtitles" srclang="fr" label="Français" src="./london_circles_fr.vtt" />
@@ -591,10 +994,11 @@
       </div>
     </section>
 
-    <section class="card interactive-card no-print">
+    <section class="card red-top interactive-card no-print" id="sec-anatomy">
       <h2>
-        2. Interactive Circle Anatomy
-        <span style="font-size:0.85rem; font-weight:400; color:var(--muted);">(clique sur le schéma ou les boutons)</span>
+        <span class="section-num">2</span>
+        Interactive Circle Anatomy
+        <span style="font-size:0.84rem; font-weight:400; color:var(--muted);">(clique sur le schéma ou sur les boutons)</span>
       </h2>
 
       <div class="grid-2">
@@ -647,8 +1051,11 @@
       </div>
     </section>
 
-    <section class="card interactive-card no-print">
-      <h2>3. Interactive London Maths Lab</h2>
+    <section class="card gold-top interactive-card no-print" id="sec-lab">
+      <h2>
+        <span class="section-num">3</span>
+        Interactive London Maths Lab
+      </h2>
 
       <div class="lab-tabs">
         <button id="tab-bigben" class="active" onclick="switchLab('bigben')">&#128340; Big Ben — Angles &amp; Area</button>
@@ -771,7 +1178,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="sec-script">
       <div class="toolbar no-print">
         <div class="btn-group" role="group" aria-label="Mode d'affichage du script">
           <button id="btn-expert" class="active" onclick="setMode('expert')">Mode Expert (clic/survol)</button>
@@ -792,7 +1199,11 @@
 
       <div class="word-bank no-print" id="word-bank"></div>
 
-      <h2>4. Lesson Script <span class="no-print" id="script-hint" style="font-size:0.85rem; font-weight:400; color:var(--muted);">(clic sur un mot bleu = prononciation UK)</span></h2>
+      <h2>
+        <span class="section-num">4</span>
+        Lesson Script
+        <span class="no-print" id="script-hint" style="font-size:0.84rem; font-weight:400; color:var(--muted);">(clic sur un mot bleu = prononciation UK)</span>
+      </h2>
 
       <div id="script-container">
         <div class="script-section">
@@ -835,8 +1246,11 @@
       </div>
     </section>
 
-    <section class="card">
-      <h2>5. Maths Glossary (British English &harr; Français)</h2>
+    <section class="card" id="sec-glossary">
+      <h2>
+        <span class="section-num">5</span>
+        Maths Glossary (British English &harr; Français)
+      </h2>
       <table>
         <thead>
           <tr>
@@ -848,10 +1262,63 @@
         </thead>
         <tbody id="glossary-body"></tbody>
       </table>
+      <div class="uk-us-box no-print">
+        <strong>UK vs US (Journée anglophone) :</strong> au Royaume-Uni, on écrit <em>maths, centre, disc, metres</em>. Aux États-Unis, on écrit <em>math, center, disk, meters</em> — et on mesure souvent en <em>feet</em> (pieds) plutôt qu'en mètres !
+      </div>
+    </section>
+
+    <section class="card red-top interactive-card no-print" id="sec-challenges">
+      <h2>
+        <span class="section-num">6</span>
+        Listening Flashcards &amp; Problem Generator
+      </h2>
+
+      <div class="lab-tabs">
+        <button id="tab-listen" class="active" onclick="switchChallenge('listen')">&#127911; Listening Flashcards (Oral UK)</button>
+        <button id="tab-prob" onclick="switchChallenge('prob')">&#129518; Infinite Anglophone Maths Problems</button>
+      </div>
+
+      <div id="pane-listen" class="lab-pane active-pane">
+        <div class="listen-header">
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button class="navy-btn" onclick="playListeningWord(0.9)">&#128266; Écouter le mot (UK)</button>
+            <button onclick="playListeningWord(0.7)">&#128034; Écouter lentement</button>
+            <button class="accent-btn" onclick="nextListeningQuestion()">Mot suivant &rarr;</button>
+          </div>
+          <div style="font-weight:800; color:var(--uk-navy);" id="listen-stats">Série : 0 | Record : 0</div>
+        </div>
+
+        <p style="margin:0 0 0.8rem; font-size:0.93rem; color:var(--muted);">
+          Clique sur <strong>Écouter le mot</strong> (rien n'est écrit en anglais !), puis choisis la carte correspondante :
+        </p>
+
+        <div class="listen-grid" id="listen-grid"></div>
+        <div class="listen-feedback" id="listen-feedback"></div>
+      </div>
+
+      <div id="pane-prob" class="lab-pane">
+        <div class="prob-box">
+          <div class="prob-tag" id="prob-tag">London Eye • UK</div>
+          <p class="prob-q" id="prob-question"></p>
+          <div class="prob-answer-row">
+            <input type="text" id="prob-input" class="prob-input" placeholder="ex: 376.8" autocomplete="off" />
+            <span id="prob-unit" style="font-weight:800; color:var(--uk-navy);">m</span>
+            <button class="navy-btn" onclick="checkProblem()">Check answer</button>
+            <button onclick="toggleProblemSolution()">Show steps</button>
+            <button class="accent-btn" onclick="generateProblem()">&#127922; New problem</button>
+            <span style="margin-left:auto; font-weight:800; color:var(--uk-navy);" id="prob-score">Résolus : 0</span>
+          </div>
+          <div id="prob-feedback" style="margin-top:0.65rem; font-weight:700;"></div>
+          <div id="prob-solution" class="prob-sol"></div>
+        </div>
+      </div>
     </section>
 
     <section class="card quiz-card no-print">
-      <h2>6. Quick Challenge (5 Questions in English!)</h2>
+      <h2>
+        <span class="section-num">7</span>
+        Quick Challenge (5 Questions in English!)
+      </h2>
 
       <div class="quiz-item">
         <strong>Q1.</strong> On the London Eye, the diameter is 120 m. What is the <em>radius</em>?
@@ -909,9 +1376,195 @@
       </div>
     </section>
 
+    <section class="card gold-top interactive-card no-print" id="sec-diploma">
+      <h2>
+        <span class="section-num">8</span>
+        Diplôme « London Maths Explorer »
+      </h2>
+      <p style="margin-top:0; font-size:0.94rem; color:var(--muted);">
+        Entre ton prénom et ta classe : ton diplôme se met à jour en direct avec tes scores (Quiz, Fiche à trous, Oral et Problèmes) et ta médaille (Bronze, Silver ou Gold) !
+      </p>
+      <div class="diploma-controls">
+        <input type="text" id="dip-name" class="text-field" placeholder="Ton prénom (ex: Lucas)" oninput="onDiplomaInput()" />
+        <input type="text" id="dip-class" class="text-field" style="width:120px;" placeholder="Classe (5ème A)" oninput="onDiplomaInput()" />
+        <button class="navy-btn" onclick="downloadDiploma()">&#11015; Télécharger (PNG)</button>
+        <button class="print-btn" onclick="printDiploma()">&#128424; Imprimer le diplôme</button>
+      </div>
+      <canvas id="diploma-canvas" width="1100" height="740" class="diploma-preview"></canvas>
+    </section>
+
   </main>
 
+  <div class="modal-backdrop no-print" id="qr-modal" onclick="if(event.target === this) closeQrModal()">
+    <div class="modal-card">
+      <h3>Scanner pour ouvrir le cours</h3>
+      <p style="margin:0; font-size:0.9rem; color:var(--muted);">Mode projection tableau — Circles in London (5ème)</p>
+      <img id="qr-img" class="qr-img" alt="QR Code vers le site du cours" />
+      <div class="qr-url" id="qr-url-text">https://naoissaug.github.io/london-circles-5eme/</div>
+      <div style="display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap;">
+        <button class="navy-btn" onclick="copyPageUrl()">Copier le lien</button>
+        <button onclick="closeQrModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const STORAGE_KEY = "circles_london_v3_state";
+
+    const DEFAULT_STATE = {
+      dys: false,
+      blanks: {},
+      quiz: {},
+      listenBest: 0,
+      problemsSolved: 0,
+      studentName: "",
+      studentClass: "5ème"
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      renderDiploma();
+    }
+
+    function clearAllProgress() {
+      if (!confirm("Effacer toutes les réponses enregistrées sur cet ordinateur ?")) return;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      document.body.classList.remove("dys-mode");
+      document.getElementById("btn-dys").classList.remove("on");
+      document.getElementById("dip-name").value = "";
+      document.getElementById("dip-class").value = "5ème";
+      listenStreak = 0;
+      updateListenStats();
+      document.getElementById("prob-score").textContent = "Résolus : 0";
+      resetQuiz();
+      resetBlanks();
+      renderDiploma();
+    }
+
+    function toggleDysMode() {
+      appState.dys = !appState.dys;
+      document.body.classList.toggle("dys-mode", appState.dys);
+      document.getElementById("btn-dys").classList.toggle("on", appState.dys);
+      saveState();
+    }
+
+    let timerTotal = 300;
+    let timerLeft = 300;
+    let timerInterval = null;
+
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const disp = document.getElementById("timer-display");
+      disp.textContent = formatTimer(timerLeft);
+      disp.classList.toggle("done", timerLeft === 0);
+    }
+
+    function playWestminsterChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [659.25, 523.25, 587.33, 392.00];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+          const start = ctx.currentTime + i * 0.42;
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.18, start + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.6);
+        });
+      } catch (e) {}
+    }
+
+    function setTimerPreset(seconds) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerTotal = seconds;
+      timerLeft = seconds;
+      document.getElementById("timer-toggle-btn").innerHTML = "&#9654;";
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timer-toggle-btn");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.innerHTML = "&#9654;";
+      } else {
+        if (timerLeft <= 0) timerLeft = timerTotal;
+        btn.innerHTML = "&#9208;";
+        timerInterval = setInterval(() => {
+          if (timerLeft > 0) {
+            timerLeft--;
+            updateTimerUI();
+            if (timerLeft === 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              btn.innerHTML = "&#9654;";
+              playWestminsterChime();
+            }
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      setTimerPreset(timerTotal);
+    }
+
+    function openQrModal() {
+      const url = (window.location.href && window.location.href.startsWith("http"))
+        ? window.location.href.split("#")[0]
+        : "https://naoissaug.github.io/london-circles-5eme/";
+      document.getElementById("qr-url-text").textContent = url;
+      const img = document.getElementById("qr-img");
+      img.onerror = function () {
+        if (!this.dataset.fallback) {
+          this.dataset.fallback = "1";
+          this.src = "https://quickchart.io/qr?size=280&text=" + encodeURIComponent(url);
+        }
+      };
+      img.src = "https://api.qrserver.com/v1/create-qr-code/?size=280x280&color=012169&data=" + encodeURIComponent(url);
+      document.getElementById("qr-modal").classList.add("open");
+    }
+
+    function closeQrModal() {
+      document.getElementById("qr-modal").classList.remove("open");
+    }
+
+    function copyPageUrl() {
+      const text = document.getElementById("qr-url-text").textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => alert("Lien copié : " + text));
+      }
+    }
+
     const GLOSSARY = [
       { en: "Circle", fr: "Cercle (le contour)", note: "Contour uniquement" },
       { en: "Disc", fr: "Disque (la surface)", note: "Orthographe UK (disk aux US)" },
@@ -981,12 +1634,12 @@
     let geoTarget = null;
     let geoStreak = 0;
 
-    function speakUK(text) {
+    function speakUK(text, rateVal = 0.9) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "en-GB";
-      utter.rate = 0.9;
+      utter.rate = rateVal;
       const voices = window.speechSynthesis.getVoices();
       const ukVoice = voices.find(v => v.lang.startsWith("en-GB"));
       if (ukVoice) utter.voice = ukVoice;
@@ -1081,6 +1734,13 @@
       document.getElementById("tab-eye").classList.toggle("active", name === "eye");
       document.getElementById("pane-bigben").classList.toggle("active-pane", name === "bigben");
       document.getElementById("pane-eye").classList.toggle("active-pane", name === "eye");
+    }
+
+    function switchChallenge(name) {
+      document.getElementById("tab-listen").classList.toggle("active", name === "listen");
+      document.getElementById("tab-prob").classList.toggle("active", name === "prob");
+      document.getElementById("pane-listen").classList.toggle("active-pane", name === "listen");
+      document.getElementById("pane-prob").classList.toggle("active-pane", name === "prob");
     }
 
     const ROMANS = ["XII", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
@@ -1270,8 +1930,9 @@
     let lastFocusedBlank = null;
 
     const vocabNodes = document.querySelectorAll(".vocab");
-    vocabNodes.forEach(node => {
+    vocabNodes.forEach((node, idx) => {
       node.dataset.en = node.textContent.trim();
+      node.dataset.idx = String(idx);
       node.addEventListener("click", () => {
         if (!document.body.classList.contains("mode-blanks")) {
           speakUK(node.dataset.en);
@@ -1279,6 +1940,15 @@
         }
       });
     });
+
+    function getBlanksCorrectCount() {
+      let ok = 0;
+      vocabNodes.forEach(node => {
+        const saved = (appState.blanks[node.dataset.idx] || "").trim().toLowerCase();
+        if (saved === node.dataset.en.toLowerCase()) ok++;
+      });
+      return ok;
+    }
 
     function buildWordBank() {
       const wb = document.getElementById("word-bank");
@@ -1319,7 +1989,7 @@
     }
 
     function setMode(mode) {
-      document.body.className = "mode-" + mode;
+      document.body.className = (appState.dys ? "dys-mode " : "") + "mode-" + mode;
       document.querySelectorAll(".btn-group button").forEach(b => b.classList.remove("active"));
       document.getElementById("btn-" + mode).classList.add("active");
 
@@ -1329,7 +1999,6 @@
       document.getElementById("btn-hints").textContent = "Indices FR";
       document.getElementById("btn-wb").textContent = "Banque de mots";
       document.getElementById("word-bank").classList.remove("open");
-      document.getElementById("blanks-score").textContent = "Clique dans une case et tape le mot en anglais";
 
       document.getElementById("script-hint").textContent = mode === "blanks"
         ? "(tape les mots manquants : vert = juste, rouge = erreur)"
@@ -1338,6 +2007,7 @@
       vocabNodes.forEach(node => {
         const en = node.dataset.en;
         const fr = node.dataset.fr;
+        const idx = node.dataset.idx;
         node.classList.remove("show-tip");
 
         if (mode === "expert") {
@@ -1351,14 +2021,23 @@
           input.className = "blank-input";
           input.dataset.en = en;
           input.dataset.fr = fr;
+          input.dataset.idx = idx;
           input.autocomplete = "off";
           input.spellcheck = false;
           input.setAttribute("aria-label", "Mot manquant (" + fr + ")");
           input.style.width = Math.max(en.length + 3, 9) + "ch";
 
+          const savedVal = appState.blanks[idx] || "";
+          if (savedVal) {
+            input.value = savedVal;
+            if (savedVal.trim().toLowerCase() === en.toLowerCase()) input.classList.add("correct");
+            else input.classList.add("wrong");
+          }
+
           input.addEventListener("focus", () => { lastFocusedBlank = input; });
 
           input.addEventListener("input", () => {
+            appState.blanks[idx] = input.value;
             const val = input.value.trim().toLowerCase();
             const target = en.toLowerCase();
             if (val === "") {
@@ -1373,6 +2052,7 @@
               input.classList.remove("correct", "wrong");
             }
             refreshWordBankStates();
+            saveState();
           });
 
           input.addEventListener("blur", () => {
@@ -1405,7 +2085,14 @@
         }
       });
 
-      if (mode === "blanks") buildWordBank();
+      if (mode === "blanks") {
+        buildWordBank();
+        refreshWordBankStates();
+        const ok = getBlanksCorrectCount();
+        document.getElementById("blanks-score").textContent = ok > 0
+          ? `Score enregistré : ${ok} / ${vocabNodes.length}`
+          : "Clique dans une case et tape le mot en anglais";
+      }
     }
 
     function checkBlanks() {
@@ -1424,6 +2111,7 @@
       });
       document.getElementById("blanks-score").textContent = `Score : ${score} / ${inputs.length}`;
       refreshWordBankStates();
+      saveState();
     }
 
     function toggleHints() {
@@ -1444,20 +2132,24 @@
       const inputs = document.querySelectorAll(".blank-input");
       inputs.forEach(input => {
         input.value = input.dataset.en;
+        appState.blanks[input.dataset.idx] = input.dataset.en;
         input.classList.remove("wrong");
         input.classList.add("correct");
       });
       document.getElementById("blanks-score").textContent = `Correction affichée (${inputs.length} / ${inputs.length})`;
       refreshWordBankStates();
+      saveState();
     }
 
     function resetBlanks() {
+      appState.blanks = {};
       document.querySelectorAll(".blank-input").forEach(input => {
         input.value = "";
         input.classList.remove("correct", "wrong");
       });
       document.getElementById("blanks-score").textContent = "Clique dans une case et tape le mot en anglais";
       refreshWordBankStates();
+      saveState();
     }
 
     const tbody = document.getElementById("glossary-body");
@@ -1474,12 +2166,233 @@
       tbody.appendChild(tr);
     });
 
-    const quizResults = {};
+    const LISTEN_POOL = [
+      { en: "radius", badge: "r", fr: "Rayon (du centre au cercle)" },
+      { en: "diameter", badge: "d = 2r", fr: "Diamètre (passe par le centre)" },
+      { en: "circumference", badge: "π × d", fr: "Périmètre du cercle" },
+      { en: "area", badge: "π × r²", fr: "Aire / surface du disque" },
+      { en: "a pair of compasses", badge: "Compas", fr: "Outil pour tracer un cercle" },
+      { en: "chord", badge: "Corde", fr: "Segment entre 2 points du cercle" },
+      { en: "arc", badge: "Arc", fr: "Portion courbée du cercle" },
+      { en: "disc", badge: "Disque", fr: "Surface intérieure du cercle" },
+      { en: "circle", badge: "Cercle", fr: "Contour circulaire uniquement" },
+      { en: "right angle", badge: "90°", fr: "Angle droit (3 o'clock)" },
+      { en: "straight angle", badge: "180°", fr: "Angle plat (6 o'clock)" },
+      { en: "decimal point", badge: "3.14", fr: "Point décimal (virgule en FR)" }
+    ];
+
+    let listenCurrent = null;
+    let listenStreak = 0;
+    let listenLocked = false;
+
+    function updateListenStats() {
+      document.getElementById("listen-stats").textContent = `Série : ${listenStreak} | Record : ${appState.listenBest}`;
+    }
+
+    function nextListeningQuestion(autoSpeak = false) {
+      listenLocked = false;
+      const shuffled = [...LISTEN_POOL].sort(() => Math.random() - 0.5);
+      const choices = shuffled.slice(0, 4);
+      listenCurrent = choices[Math.floor(Math.random() * choices.length)];
+      const grid = document.getElementById("listen-grid");
+      grid.innerHTML = "";
+      document.getElementById("listen-feedback").textContent = "";
+
+      choices.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "listen-card";
+        btn.innerHTML = `<span class="listen-badge">${item.badge}</span><span><strong>${item.fr}</strong></span>`;
+        btn.addEventListener("click", () => checkListeningChoice(btn, item));
+        grid.appendChild(btn);
+      });
+
+      if (autoSpeak) playListeningWord(0.9);
+    }
+
+    function playListeningWord(rateVal) {
+      if (!listenCurrent) nextListeningQuestion(false);
+      speakUK(listenCurrent.en, rateVal);
+    }
+
+    function checkListeningChoice(btn, item) {
+      if (listenLocked) return;
+      const fb = document.getElementById("listen-feedback");
+      if (item.en === listenCurrent.en) {
+        listenLocked = true;
+        btn.classList.add("ok");
+        listenStreak++;
+        if (listenStreak > appState.listenBest) appState.listenBest = listenStreak;
+        fb.style.color = "#15803D";
+        fb.textContent = `Spot on! You heard "${listenCurrent.en}" (${listenCurrent.fr}).`;
+        updateListenStats();
+        saveState();
+        setTimeout(() => nextListeningQuestion(true), 1200);
+      } else {
+        btn.classList.add("ko");
+        listenStreak = 0;
+        fb.style.color = "#C8102E";
+        fb.textContent = "Not quite — click 'Écouter le mot' and try again!";
+        updateListenStats();
+      }
+    }
+
+    let currentProblem = null;
+    let problemAlreadyCounted = false;
+
+    function generateProblem() {
+      problemAlreadyCounted = false;
+      document.getElementById("prob-input").value = "";
+      document.getElementById("prob-feedback").textContent = "";
+      document.getElementById("prob-solution").classList.remove("open");
+
+      const types = ["radius", "diameter", "circumference", "area", "angle"];
+      const pick = types[Math.floor(Math.random() * types.length)];
+
+      if (pick === "radius") {
+        const examples = [
+          { tag: "London Eye • UK", us: false, name: "the London Eye", d: 120 },
+          { tag: "Big Ben • UK", us: false, name: "Big Ben's clock face", d: 7 },
+          { tag: "Stonehenge • UK", us: false, name: "the Stonehenge stone circle", d: 30 },
+          { tag: "Apple Park • US Bonus", us: true, name: "Apple Park's giant ring in California", d: 460 },
+          { tag: "High Roller • US Bonus", us: true, name: "the High Roller wheel in Las Vegas", d: 158 }
+        ];
+        const ex = examples[Math.floor(Math.random() * examples.length)];
+        const ans = ex.d / 2;
+        currentProblem = {
+          tag: ex.tag,
+          us: ex.us,
+          q: `The diameter of ${ex.name} is ${ex.d} m. What is its radius?`,
+          unit: "m",
+          answers: [ans],
+          tol: 0.05,
+          steps: `Formula: r = d ÷ 2 → ${ex.d} ÷ 2 = <strong>${ans} m</strong>.`
+        };
+      } else if (pick === "diameter") {
+        const r = [4, 6, 7.5, 12, 15, 25, 45, 60][Math.floor(Math.random() * 8)];
+        const ans = r * 2;
+        currentProblem = {
+          tag: "London Underground Roundel • UK",
+          us: false,
+          q: `A giant London Underground roundel sign has a radius of ${r} cm. What is its diameter?`,
+          unit: "cm",
+          answers: [ans],
+          tol: 0.05,
+          steps: `Formula: d = 2 × r → 2 × ${r} = <strong>${ans} cm</strong>.`
+        };
+      } else if (pick === "circumference") {
+        const wheels = [
+          { tag: "Stonehenge • UK", us: false, txt: "Stonehenge has a diameter of 30 m. Calculate its circumference (use π ≈ 3.14).", d: 30 },
+          { tag: "London Eye • UK", us: false, txt: "A miniature model of the London Eye has a diameter of 20 m. Calculate its circumference (use π ≈ 3.14).", d: 20 },
+          { tag: "Big Ben • UK", us: false, txt: "Big Ben's clock face has a diameter of 7 m. Calculate its circumference (use π ≈ 3.14).", d: 7 },
+          { tag: "High Roller • US Bonus", us: true, txt: "The High Roller wheel in Las Vegas has a diameter of 158 m. Calculate its circumference (use π ≈ 3.14).", d: 158 },
+          { tag: "London Park • UK", us: false, txt: "A circular fountain in Hyde Park has a radius of 5 m. Calculate its circumference (use π ≈ 3.14).", d: 10 }
+        ];
+        const w = wheels[Math.floor(Math.random() * wheels.length)];
+        const a314 = Number((3.14 * w.d).toFixed(2));
+        const aPi = Number((Math.PI * w.d).toFixed(2));
+        currentProblem = {
+          tag: w.tag,
+          us: w.us,
+          q: w.txt,
+          unit: "m",
+          answers: [a314, aPi],
+          tol: Math.max(0.5, a314 * 0.008),
+          steps: `Formula: C = π × d (with d = ${w.d} m).<br>C ≈ 3.14 × ${w.d} = <strong>${a314} m</strong> (or ≈ ${aPi} m with calculator π).`
+        };
+      } else if (pick === "area") {
+        const discs = [
+          { tag: "Big Ben • UK", us: false, name: "Big Ben's clock face", r: 3.5 },
+          { tag: "British Coin • UK", us: false, name: "a giant museum poster of a £2 coin", r: 4 },
+          { tag: "Hyde Park • UK", us: false, name: "a circular flower bed in London", r: 5 },
+          { tag: "Trafalgar Square • UK", us: false, name: "a circular fountain basin", r: 6 },
+          { tag: "Stonehenge • UK", us: false, name: "the inner circle of Stonehenge", r: 10 }
+        ];
+        const d = discs[Math.floor(Math.random() * discs.length)];
+        const a314 = Number((3.14 * d.r * d.r).toFixed(2));
+        const aPi = Number((Math.PI * d.r * d.r).toFixed(2));
+        currentProblem = {
+          tag: d.tag,
+          us: d.us,
+          q: `The radius of ${d.name} is ${d.r} m. Calculate its area (use π ≈ 3.14).`,
+          unit: "m²",
+          answers: [a314, aPi],
+          tol: Math.max(0.6, a314 * 0.012),
+          steps: `Formula: A = π × r² → 3.14 × ${d.r}² = 3.14 × ${Number((d.r * d.r).toFixed(2))} = <strong>${a314} m²</strong> (or ≈ ${aPi} m² with π).`
+        };
+      } else {
+        const h = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11][Math.floor(Math.random() * 11)];
+        const steps = Math.min(h, 12 - h);
+        const deg = steps * 30;
+        const typeEn = deg < 90 ? "acute angle" : deg === 90 ? "right angle" : deg < 180 ? "obtuse angle" : "straight angle";
+        currentProblem = {
+          tag: "Big Ben Angles • UK",
+          us: false,
+          q: `At ${h} o'clock on Big Ben, what is the smaller angle between the two hands (in degrees)?`,
+          unit: "°",
+          answers: [deg],
+          tol: 0.01,
+          steps: `Each hour = 360° ÷ 12 = 30°. Shortest gap from 12 to ${h} is ${steps} hours → ${steps} × 30° = <strong>${deg}°</strong> (${typeEn}).`
+        };
+      }
+
+      const tagEl = document.getElementById("prob-tag");
+      tagEl.textContent = currentProblem.tag;
+      tagEl.classList.toggle("us-tag", Boolean(currentProblem.us));
+      document.getElementById("prob-question").textContent = currentProblem.q;
+      document.getElementById("prob-unit").textContent = currentProblem.unit;
+      document.getElementById("prob-solution").innerHTML = currentProblem.steps;
+    }
+
+    function checkProblem() {
+      const raw = document.getElementById("prob-input").value.trim();
+      const fb = document.getElementById("prob-feedback");
+      if (!raw) {
+        fb.style.color = "#C8102E";
+        fb.textContent = "Type a number first!";
+        return;
+      }
+      if (raw.includes(",")) {
+        fb.style.color = "#B45309";
+        fb.textContent = `Watch out! En anglais, on utilise le point décimal (.) et non la virgule (,). Essaie avec "${raw.replace(",", ".")}" !`;
+        return;
+      }
+      const val = Number(raw);
+      if (Number.isNaN(val)) {
+        fb.style.color = "#C8102E";
+        fb.textContent = "Entre uniquement un nombre (sans l'unité).";
+        return;
+      }
+      const isOk = currentProblem.answers.some(ans => Math.abs(val - ans) <= currentProblem.tol);
+      if (isOk) {
+        fb.style.color = "#15803D";
+        fb.textContent = "Brilliant! Correct answer! Click 'New problem' for another challenge.";
+        document.getElementById("prob-solution").classList.add("open");
+        if (!problemAlreadyCounted) {
+          problemAlreadyCounted = true;
+          appState.problemsSolved++;
+          document.getElementById("prob-score").textContent = `Résolus : ${appState.problemsSolved}`;
+          saveState();
+        }
+      } else {
+        fb.style.color = "#C8102E";
+        fb.textContent = "Not quite — check your formula (or click 'Show steps') and try again!";
+      }
+    }
+
+    function toggleProblemSolution() {
+      document.getElementById("prob-solution").classList.toggle("open");
+    }
+
+    document.getElementById("prob-input").addEventListener("keydown", e => {
+      if (e.key === "Enter") checkProblem();
+    });
+
     function checkQuiz(btn, isCorrect, targetId) {
       const group = btn.parentElement.querySelectorAll("button");
       group.forEach(b => b.classList.remove("quiz-correct", "quiz-wrong"));
       const fb = document.getElementById(targetId);
-      quizResults[targetId] = isCorrect;
+      appState.quiz[targetId] = { ok: isCorrect, idx: Array.from(group).indexOf(btn) };
       if (isCorrect) {
         btn.classList.add("quiz-correct");
         fb.style.color = "#15803D";
@@ -1490,11 +2403,16 @@
         fb.textContent = "Not quite — check the interactive lab or the glossary and try again!";
       }
       updateQuizScore();
+      saveState();
+    }
+
+    function getQuizCorrectCount() {
+      return Object.values(appState.quiz).filter(v => v && v.ok).length;
     }
 
     function updateQuizScore() {
       const total = 5;
-      const right = Object.values(quizResults).filter(Boolean).length;
+      const right = getQuizCorrectCount();
       const el = document.getElementById("quiz-score-text");
       if (right === total) {
         el.textContent = `Quiz Score: ${right} / ${total} — Brilliant! You are a London Maths Champion!`;
@@ -1503,18 +2421,189 @@
       }
     }
 
+    function restoreQuizUI() {
+      Object.entries(appState.quiz).forEach(([qId, data]) => {
+        const fb = document.getElementById(qId);
+        if (!fb || !data) return;
+        const buttons = fb.previousElementSibling.querySelectorAll("button");
+        const btn = buttons[data.idx];
+        if (!btn) return;
+        if (data.ok) {
+          btn.classList.add("quiz-correct");
+          fb.style.color = "#15803D";
+          fb.textContent = "Well done! Correct answer.";
+        } else {
+          btn.classList.add("quiz-wrong");
+          fb.style.color = "#C8102E";
+          fb.textContent = "Not quite — check the interactive lab or the glossary and try again!";
+        }
+      });
+      updateQuizScore();
+    }
+
     function resetQuiz() {
-      Object.keys(quizResults).forEach(k => delete quizResults[k]);
+      appState.quiz = {};
       document.querySelectorAll(".quiz-options button").forEach(b => b.classList.remove("quiz-correct", "quiz-wrong"));
       document.querySelectorAll(".quiz-feedback").forEach(f => f.textContent = "");
       document.getElementById("quiz-score-text").textContent = "Quiz Score: 0 / 5 — Answer the questions above!";
+      saveState();
     }
+
+    function onDiplomaInput() {
+      appState.studentName = document.getElementById("dip-name").value;
+      appState.studentClass = document.getElementById("dip-class").value;
+      saveState();
+    }
+
+    function renderDiploma() {
+      const canvas = document.getElementById("diploma-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+
+      ctx.fillStyle = "#FFFDF7";
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = "#012169";
+      ctx.lineWidth = 20;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+
+      ctx.strokeStyle = "#C99700";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(40, 40, W - 80, H - 80);
+
+      ctx.fillStyle = "#C8102E";
+      ctx.fillRect(42, 42, W - 84, 14);
+      ctx.fillRect(42, H - 56, W - 84, 14);
+
+      ctx.beginPath();
+      ctx.arc(W / 2, 128, 34, 0, Math.PI * 2);
+      ctx.strokeStyle = "#C8102E";
+      ctx.lineWidth = 12;
+      ctx.stroke();
+      ctx.fillStyle = "#012169";
+      ctx.fillRect(W / 2 - 52, 118, 104, 20);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 12px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("LONDON MATHS", W / 2, 132);
+
+      ctx.fillStyle = "#012169";
+      ctx.font = "bold 40px Georgia, serif";
+      ctx.fillText("CERTIFICATE OF ACHIEVEMENT", W / 2, 212);
+
+      ctx.fillStyle = "#C8102E";
+      ctx.font = "bold 20px system-ui, sans-serif";
+      ctx.fillText("JOURNÉE ANGLOPHONE  •  CIRCLES IN LONDON", W / 2, 250);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "italic 22px Georgia, serif";
+      ctx.fillText("Proudly awarded to", W / 2, 304);
+
+      const displayName = (appState.studentName || "").trim() || "Your Name Here";
+      const displayClass = (appState.studentClass || "").trim() || "5ème";
+
+      ctx.fillStyle = "#012169";
+      ctx.font = "bold 48px Georgia, serif";
+      ctx.fillText(displayName, W / 2, 366);
+
+      ctx.strokeStyle = "#C99700";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 220, 382);
+      ctx.lineTo(W / 2 + 220, 382);
+      ctx.stroke();
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "600 20px system-ui, sans-serif";
+      ctx.fillText(`Class: ${displayClass}`, W / 2, 416);
+
+      const qScore = getQuizCorrectCount();
+      const bScore = getBlanksCorrectCount();
+      const bTotal = vocabNodes.length;
+      const lBest = appState.listenBest || 0;
+      const pSolved = appState.problemsSolved || 0;
+
+      const points = qScore * 2 + Math.min(bScore, bTotal) + Math.min(lBest, 6) + Math.min(pSolved * 2, 10);
+      let medal = "BRONZE EXPLORER";
+      let medalCol = "#B45309";
+      if (points >= 22) { medal = "GOLD MASTER"; medalCol = "#C99700"; }
+      else if (points >= 10) { medal = "SILVER EXPLORER"; medalCol = "#475569"; }
+
+      ctx.fillStyle = "#EFF4FF";
+      ctx.fillRect(110, 448, W - 220, 105);
+      ctx.strokeStyle = "#BFDBFE";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(110, 448, W - 220, 105);
+
+      const cols = [
+        { lbl: "QUICK QUIZ", val: `${qScore} / 5` },
+        { lbl: "SCRIPT BLANKS", val: `${bScore} / ${bTotal}` },
+        { lbl: "ORAL STREAK", val: `${lBest}` },
+        { lbl: "PROBLEMS", val: `${pSolved}` }
+      ];
+      cols.forEach((c, idx) => {
+        const cx = 210 + idx * 225;
+        ctx.fillStyle = "#64748B";
+        ctx.font = "bold 14px system-ui, sans-serif";
+        ctx.fillText(c.lbl, cx, 482);
+        ctx.fillStyle = "#012169";
+        ctx.font = "bold 30px system-ui, sans-serif";
+        ctx.fillText(c.val, cx, 526);
+      });
+
+      ctx.fillStyle = medalCol;
+      ctx.font = "bold 24px system-ui, sans-serif";
+      ctx.fillText(`★  RANK: ${medal}  ★`, W / 2, 598);
+
+      const today = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" });
+      ctx.fillStyle = "#475569";
+      ctx.font = "600 17px system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(`Date: ${today}`, 110, 652);
+      ctx.textAlign = "right";
+      ctx.fillText("Mathematics Teacher — English Day", W - 110, 652);
+      ctx.textAlign = "center";
+    }
+
+    function downloadDiploma() {
+      renderDiploma();
+      const canvas = document.getElementById("diploma-canvas");
+      const link = document.createElement("a");
+      const safeName = ((appState.studentName || "student").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_")) || "student";
+      link.download = `diploma_circles_in_london_${safeName}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    function printDiploma() {
+      renderDiploma();
+      const dataUrl = document.getElementById("diploma-canvas").toDataURL("image/png");
+      const win = window.open("", "_blank");
+      if (!win) { alert("Autorise les pop-ups pour imprimer le diplôme, ou utilise le bouton Télécharger (PNG)."); return; }
+      win.document.write(`<!DOCTYPE html><html><head><title>Diploma — Circles in London</title><style>@page{size:A4 landscape;margin:1cm;}body{margin:0;display:flex;align-items:center;justify-content:center;height:100vh;}img{max-width:100%;max-height:100%;}</style></head><body><img src="${dataUrl}" onload="window.print();"/></body></html>`);
+      win.document.close();
+    }
+
+    if (appState.dys) {
+      document.body.classList.add("dys-mode");
+      document.getElementById("btn-dys").classList.add("on");
+    }
+    document.getElementById("dip-name").value = appState.studentName || "";
+    document.getElementById("dip-class").value = appState.studentClass || "5ème";
+    document.getElementById("prob-score").textContent = `Résolus : ${appState.problemsSolved || 0}`;
 
     buildBigBenMarks();
     updateBigBen(3);
     buildLondonEye();
     updateLondonEye(8);
     highlightGeo("centre");
+    updateListenStats();
+    nextListeningQuestion(false);
+    generateProblem();
+    restoreQuizUI();
+    renderDiploma();
   </script>
 </body>
 </html>
